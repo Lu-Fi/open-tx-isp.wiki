@@ -10,3 +10,6 @@ Useful entry points:
 - [Module parameters](https://github.com/Lu-Fi/openimp/wiki/Module-Parameters)
 - [Memory (rmem / ispmem)](https://github.com/Lu-Fi/openimp/wiki/Memory)
 - [Troubleshooting](https://github.com/Lu-Fi/openimp/wiki/Troubleshooting)
+- [Release scheme](https://github.com/Lu-Fi/openimp/wiki/Release-Scheme)
+
+Report driver problems at https://github.com/Lu-Fi/open-tx-isp/issues (what to include: [Troubleshooting](https://github.com/Lu-Fi/openimp/wiki/Troubleshooting#reporting-a-problem)).
