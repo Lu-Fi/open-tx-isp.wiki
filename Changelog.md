@@ -2,6 +2,14 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1). The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Everything here is in `next`, **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-10-19 (in `next`)
+
+The repository `CHANGELOG.md` is the complete list including the 2026-10-18 T40 items (restart, stop path, GIB, sub-stream, AutoZoom) and the kernel 5.15 / 7.x compatibility for T31; this page carries the newest entries.
+
+- **T41 defaults changed:** `t41_vendor_ae=1`, `t41_clm=1` (OEM CLM LUT by colour temperature) and `t41_tone_trigger=1` are on by default; `=0` restores the previous behaviour. Device-tested: 16.6 h overnight run on a gc5603 T41 with exactly these settings, no reboot, 0 BUG/oops, day/night switching normal.
+- **T40 oops in `GetAwbStatistics` fixed (device-tested on a T40XP):** control `0x8000011` called `tisp_g_awb_statis_attr()` without arguments and `tisp_awb_get_zone` copied into an uninitialised pointer. The oopsed thread died holding the library's tuning lock, so all later tuning calls (for example `SetAutoZoom`) blocked and the 3A thread was dead. Now OEM semantics (main/sec AWB tables, 3 x 900 bytes, plane zero before the first AWB frame) and a kernel-allocated block copied to user space. Proof: AutoZoom on/off idle and live in 10-30 ms, 10 min with two clients and 0 oops. Results taken with an older T40 driver while a user-space day/night thread was running are suspect.
+- **T40 AE maximum integration like the OEM (device-tested on a T40XP):** the AE ctrls-update functions compared against an unrelated stack local; the AE control objects were 4 bytes instead of 0xa4 and overflowed into neighbouring statics; the sensor-trigger flag was set and tested on the wrong objects. All three rewritten from the OEM disassembly. A frame-rate request before the first delivered frame is held and sent with the first exposure update (a stale sensor attribute, integration limit 4657 at a 2250-line frame, had caused 11.6 fps). Result: AE maximum 2241 = sensor limit, 12/12 samples 19.9-20.4 fps, 0 oops. Caveats: the order of stream-on and the frame-rate request is racy (the pending path was reviewed, not hit in the final run); low-light behaviour (gain instead of exposure at the cap) not yet shown. New read-only parameter `t40_ae_limits`.
+
 ## agg-38 (2026-10-12)
 
 - **AWB statistics only from a current frame:** T23/T31 `GetAwbZone` (vendor 675-byte block, stock scaling: truncated zone means) and T41 `GetAwbStatistics` (three 15x15 planes, 2700 bytes) answer `-EAGAIN` unless the data comes from a statistics frame of the running stream within the last second. Device-tested on a T31, a T23 and a T41.
