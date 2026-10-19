@@ -4,6 +4,9 @@ Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1). The full 
 
 ## 2026-10-19 (in `next`)
 
+- **T41 module size:** `tx-isp-t41.ko` 1029 -> 798 KB (vendor 779 KB) with identical behaviour (generated vendor-AE code without needless stack-slot guards; host A/B harness identical over 300 seeds).
+- **Picture quality pages:** vendor vs open stack per SoC/sensor, see [Picture quality](Picture-Quality).
+
 The repository `CHANGELOG.md` is the complete list including the 2026-10-18 T40 items (restart, stop path, GIB, sub-stream, AutoZoom) and the kernel 5.15 / 7.x compatibility for T31; this page carries the newest entries.
 
 - **T41 defaults changed:** `t41_vendor_ae=1`, `t41_clm=1` (OEM CLM LUT by colour temperature) and `t41_tone_trigger=1` are on by default; `=0` restores the previous behaviour. Device-tested: 16.6 h overnight run on a gc5603 T41 with exactly these settings, no reboot, 0 BUG/oops, day/night switching normal.
