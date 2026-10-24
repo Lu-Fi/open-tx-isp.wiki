@@ -4,7 +4,7 @@ The complete list per SoC, with types, permissions and defaults, is in the [Open
 
 | Parameter | SoC | Default | Meaning |
 |---|---|---|---|
-| `fcrop_upscale_pct` | T23, T31 (0644) | 0 | Percentage by which the front-crop geometry check tolerates an MSCA upscale; 0 = none, a too-small window is refused with -EINVAL. T23: upscaling up to 2.0 works, at 2.2 the MSCA stalled briefly and the crop was dropped without a reboot. The file exists only in drivers with the safe front-crop path, so an application can use it as a runtime marker. |
+| `fcrop_upscale_pct` | T23, T31 (0644) | 100 on T31 since 2026-10-24 (0 before) | Percentage by which the front-crop geometry check tolerates an MSCA upscale; 0 = none, a too-small window is refused with -EINVAL. T23: upscaling up to 2.0 works, at 2.2 the MSCA stalled briefly and the crop was dropped without a reboot. The file exists only in drivers with the safe front-crop path, so an application can use it as a runtime marker. |
 | `msca_scratch` | T23 (0644) | 1 | Park a kept MSCA output on a scratch area at STREAMOFF so the hardware never writes into freed buffers; 0 = off (first thing to try if a stop/start hangs). |
 | `msca_keep_enabled`, `chan_stop_keep_input`, `msca_restart_skip`, `msca_session_release`, `msca_flip_skip_noop`, `chan_stop_drain`, `qbuf_cache_inv` | T23 | 2, 1, 1, 1, 1, 21, 1 | Stock-like stop/start behaviour of the MSCA and frame channels (the set that ran overnight with many application restarts). |
 | `source_af` | T23 (0444) | 1 | AF statistics chain as in the stock module; 0 = off. No measurable CPU or interrupt cost. |
@@ -21,7 +21,13 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 
 | Parameter | SoC | Default | Meaning |
 |---|---|---|---|
-| `fcrop_upscale_pct` | T23, T31 | 0 | Now clamped to 100 (2.0x): 150 % hard-hung a T31. |
+| `fcrop_upscale_pct` | T23, T31 | 100 (T31) | Clamped to 100 (2.0x): 150 % hard-hung a T31. Default 100 since 2026-10-24 so the front crop enlarges up to 2.0x like the vendor. |
+| `t40_dmsc_follow` | T40 | 1 | Demosaic block follows the night bank and total gain. |
+| `t40_ev_follow` | T40 | 1 | AE exposure value fanned out to defog/ADR/CCM/BCSH; 0 = frozen (A/B). |
+| `t40_c2_flip` | T40 | 0 | Sensor flip via the register profile; off like the vendor. |
+| `t40_csc_unsafe` | T40 | 0 | Re-enables the lifted 92-byte CSC path (do not use). |
+| `t40_adr_ev_shift` | T40 | 0 | EV scale fed to the ADR chain (diagnosis). |
+
 | `msca_flip_state` | T23, T31 (0444) | - | Read-only bit mask of who flips each axis (1 sensor_h, 2 sensor_v, 4 isp_h, 8 isp_v). |
 | `t23_runtime_trace`, `t40_runtime_trace`, `t41_runtime_trace` | T23, T40, T41 | 0 | 1 logs the bring-up and progress notes that are silent by default (non-zero `ret=`/`fail=` notes are always logged). The T40 one is writable at run time. |
 | `t41_wdr_fusion_unsafe` | T41 | 0 | The unrecovered WDR fusion body is refused unless set to 1 (it writes past the module data). |

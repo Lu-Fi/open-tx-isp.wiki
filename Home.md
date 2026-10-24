@@ -47,3 +47,7 @@ Soak evidence: the agg-35 pair ran on 10 cameras from 2026-10-10 18:04 to 2026-1
 - Release notes of the driver: [CHANGELOG.md at the tag](https://github.com/Lu-Fi/open-tx-isp/blob/v2026.10.11-rc1/CHANGELOG.md); full feature matrix: [FEATURE_MATRIX.md at the tag](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md)
 
 Report driver problems at https://github.com/Lu-Fi/open-tx-isp/issues (what to include: [Troubleshooting](https://github.com/Lu-Fi/openimp/wiki/Troubleshooting#reporting-a-problem)).
+
+## Testing without a camera
+
+The `ingenic-txx` branch of [gtxaspec/qemu](https://github.com/gtxaspec/qemu) boots the camera images of T10 to T41 (`-M ingenic-<soc>`); modules load and reload, the streamer starts, the AVPU encoder runs on the host CPU. The ISP is a register-file model with synthetic frames, so it is a crash bench (oops, hang, reload), not a picture bench. It found the T40 `rmmod` oops, the T40 ISR slot-index crash and the pending-interrupt storm on reload. See `docs/QEMU_TESTING.md` in the repository.
