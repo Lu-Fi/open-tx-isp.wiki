@@ -25,5 +25,6 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 | `msca_flip_state` | T23, T31 (0444) | - | Read-only bit mask of who flips each axis (1 sensor_h, 2 sensor_v, 4 isp_h, 8 isp_v). |
 | `t23_runtime_trace`, `t40_runtime_trace`, `t41_runtime_trace` | T23, T40, T41 | 0 | 1 logs the bring-up and progress notes that are silent by default (non-zero `ret=`/`fail=` notes are always logged). The T40 one is writable at run time. |
 | `t41_wdr_fusion_unsafe` | T41 | 0 | The unrecovered WDR fusion body is refused unless set to 1 (it writes past the module data). |
+| `t41_defog` | T41 | 1 | Translated defog chain; on by default since 2026-10-24 (its tables were wrong before, which drew a diamond lattice). 0 disables it. |
 | `t41_proc_watch` | T41 | 1 | Report-only watcher for the `/proc/jz/isp` entries; counters `proc_watch_hits` / `proc_watch_rb_hits`. |
 | `t41_msca_enable_at_frame` | T41 | 0 | Diagnostic with `t41_msca_cfg_update=2`: enable a latched output at the next ch0 frame-done instead of mid-frame. |
