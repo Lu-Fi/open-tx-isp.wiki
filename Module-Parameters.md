@@ -34,3 +34,29 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 | `t41_defog` | T41 | 1 | Translated defog chain; on by default since 2026-10-24 (its tables were wrong before, which drew a diamond lattice). 0 disables it. |
 | `t41_proc_watch` | T41 | 1 | Report-only watcher for the `/proc/jz/isp` entries; counters `proc_watch_hits` / `proc_watch_rb_hits`. |
 | `t41_msca_enable_at_frame` | T41 | 0 | Diagnostic with `t41_msca_cfg_update=2`: enable a latched output at the next ch0 frame-done instead of mid-frame. |
+
+## Added or changed after RC2 (`next`, verified against the sources)
+
+Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/openimp/wiki/Module-Parameters).
+
+| Parameter | SoC | Default / perm | Meaning |
+| `isp_memopt` | T31 | **1** since 2026-10-25 (0444) | Smaller ISP memory layout (MDNS allocation 0x2f8740, fits `rmem=22M`); `0` loads the larger OEM layout. The common table above still lists the other SoCs (T41 1, T23 and T40 0; permission 0, not in sysfs). T32: MDNS memory ratio in 1/1000. |
+| `t23_isr_enable` | T23 | masks sources 12, 13, 16 (0644) | ISP core interrupt enable word (core register 0xb0). Default drops three sources that raised an interrupt of their own once per frame and were only acknowledged (78 to 45 IRQ/s at 15 fps). `0xffffffff` = stock; takes effect at once while streaming. |
+| `t31_isr_enable` | T31 | masks source 16 (0644) | Same for T31 (105.6 to 90.6 IRQ/s at 30 fps); `0xffffffff` = stock. |
+| `t41_isr_enable` | T41 | array of 4 words (0644) | ISP IRQ enable words 0x40020, 0x40060, 0x400a0, 0x400b0; default: all but AF bit 6, all, LSC/BCSH frame-down bits 4+20, 0x3f (stock: all, all, all, 0x3f). |
+| `isp_osd` | T23 | 1 (0644) | Write the ISP-drawn OSD pictures into the MSCA every frame; `0` only stores the requests (switch the hardware drawing off). Read-only counters `osd_commits`, `osd_busy_skips`. |
+| `mdns_ref_hold` | T23 | 0 (0644) | Bit mask holding the 3D-denoise reference weights at maximum: bit 0 weights 0x799c/0x7a6c, bit 1 fake/mv weights, bit 2 ratio words. For a user of the reference plane (OpenIMP test pattern mode 5 sets bit 0). 0 = unchanged behaviour, no cost. |
+| `t41_vendor_ae` | T41 | 1 (0444) | Run the translated vendor AE per frame; `0` = safe AE controller (then `GetAeStatistics` keeps the raw-histogram reply). |
+| `t41_ae_roi_stats` | T41 | 1 (0644) | Copy the ROI-window AE statistics per frame; the face AE (`SetFaceAe`) meters them. `0` = the face AE has nothing to meter. |
+| `t41_proc_watch` | T41 | 1 (0444) | Report-only watcher for `/proc/jz/isp` entries. |
+| `t40_ae_af_enable` | T40 | 1 (0644) | Antiflicker (`SetAntiFlickerAttr`) reaches the frame AE: integration time in whole half mains periods. `0` = off. |
+| `t40_ae_api` | T40 | read-only (0444) | Diagnostic: AE API state and statistics sources. |
+| `t40_defog_dn_cache_reset`, `t40_defog_trans_reset_all`, `t40_defog_motion_var` | T40 | 1 (0644) | Defog fixes over the OEM: drop the air-light/transmission caches on a day/night refresh; drop all 256 (not 180) transmission entries on an EV/strength change; motion weighting from the 5x5 window variance. `0` = OEM-exact (bit-identical to the vendor chain). |
+| `adr_forced_blocked` | T40 | 0444 | Diagnostic: ADR chain forced-blocked state. |
+| `t40_dn_keep_awb1` | T40 | 1 (0644) | Keep AWB1 (TOP bit 6) at the day-bank state at night; avoids the grey/green-magenta day picture after night to day. `0` follows the night bank. |
+| `t40_dmsc_day_follow` | T40 | 1 (0644) | With `t40_dmsc_follow` the DMSC chain also runs in day mode (OEM behaviour). `0` = static day block. |
+| `t31_awb_impl` | T31 | 2 | AWB colour-temperature detection: 0 reference C, 1 fast C, 2 MXU2 (after a load-time selftest, fast C otherwise); all bit-exact. |
+| `t31_mxu2_cpm` | T31 | 0444 | Information only: CPM 0x10000034 read by the selftest (not an MXU2 gate). |
+| `fcrop_upscale_pct` | T23, T31 | T31 100, T23 0 (0644) | Front-crop upscale tolerance, clamped to 100 (2.0x per axis); larger windows are refused with `-EINVAL`. |
+
+`t40_oem_ae` was removed together with the unused lifted OEM AE. The T32 driver (QEMU-tested only, no camera) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`).

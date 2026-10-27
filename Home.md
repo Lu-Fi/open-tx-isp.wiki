@@ -4,7 +4,14 @@ Open reimplementation of Ingenic's closed TX-ISP kernel driver (`tx-isp-<soc>.ko
 
 The documentation for the whole stack lives in the **[OpenIMP wiki](https://github.com/Lu-Fi/openimp/wiki)**; this wiki is the driver entry point.
 
-## Status: RC1 (v2026.10.11-rc1, 2026-10-11)
+## Status: RC2 tagged, RC3 in progress (2026-10-27)
+
+- **RC2 `v2026.10.25-rc2`** (open-tx-isp `e4c2b1da`, paired with the OpenIMP tag of the same name): T41 complete against the feature matrix, T40 usable end to end on the open driver (reload and restart without oops, picture against the vendor stack in A/B runs), T31 MXU2 AWB statistics and front crop up to 2.0x. Changed defaults and known limitations: [OpenIMP Release Scheme](https://github.com/Lu-Fi/openimp/wiki/Release-Scheme).
+- **RC3 (in progress, `next`, not released):** every vendor function an application calls must work on T10, T20, T21, T23, T31, T40 and T41; rules, counts and the Release 1 rule (RC3 published plus 14 days fleet soak) are on the OpenIMP wiki: [Release Gates](https://github.com/Lu-Fi/openimp/wiki/Release-Gates). Live matrix: https://lu-fi.github.io/openimp/feature-matrix.html.
+- **Driver changes since RC2** are listed in the [Changelog](Changelog): T21/T20/T23/T31/T41 tuning-call fixes (integration time, WaitFrame, GetGamma, custom mode, WDR output mode, sensor register access, AutoZoom, gamma curve, default bin path, AE statistics, face AE), ISP-drawn OSD on T23 and T41, T40 AE tuning API and release-gate oops fixes, plain-C T40 chains, new parameters ([Module Parameters](Module-Parameters)).
+- Device status per SoC: [Per-SoC Status](https://github.com/Lu-Fi/openimp/wiki/Per-SoC-Status).
+
+## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
 
 Release candidate 1: open-tx-isp `6e464ac7` (tag commit `191be6c5`, driver plus RC1 documentation), paired with OpenIMP agg-35 `687a68e4`. Release page: [v2026.10.11-rc1](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1).
 
@@ -47,6 +54,11 @@ Soak evidence: the agg-35 pair ran on 10 cameras from 2026-10-10 18:04 to 2026-1
 - Release notes of the driver: [CHANGELOG.md at the tag](https://github.com/Lu-Fi/open-tx-isp/blob/v2026.10.11-rc1/CHANGELOG.md); full feature matrix: [FEATURE_MATRIX.md at the tag](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md)
 
 Report driver problems at https://github.com/Lu-Fi/open-tx-isp/issues (what to include: [Troubleshooting](https://github.com/Lu-Fi/openimp/wiki/Troubleshooting#reporting-a-problem)).
+
+## Testing
+
+- **QEMU first:** every driver change and every new device test case runs in QEMU of its SoC before it goes to a camera; QEMU proves loading, reload, oops freedom and that frames keep flowing, the camera proves the picture. Test module swaps on a camera use `insmod` of the test module at run time with the stock module restored afterwards (no flash).
+- **Device test app:** one app per SoC (`openimp-apitest`, `--list`, `--json FILE`) exercises every vendor API function against the driver; usage and evidence levels: [OpenIMP wiki Testing](https://github.com/Lu-Fi/openimp/wiki/Testing).
 
 ## Testing without a camera
 

@@ -1,6 +1,43 @@
 # Changelog (driver)
 
-Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1). The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Everything here is in `next`, **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
+Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
+
+## 2026-10-27: RC3 issue fixes (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Each fix was run in QEMU of its SoC and on a camera of that SoC with the test module swapped in at run time (stock module restored).
+
+- **T41 AE tuning API (issue 90):** `GetAeStatistics` answers from what the vendor AE computed for the last frame (256-bin histogram, 5-bin histogram over the histThresh limits, 15x15 zone Y); `SetStatisConfig` histThresh sets the vendor AE limits; `Set/GetFaceAe` (24 bytes) and `Set/GetAeExpList` (324 bytes) store and read back; the face AE meters the ROI-window statistics, copied per frame (parameter `t41_ae_roi_stats`, default 1). Needs `t41_vendor_ae=1` (default). Beyond stock: invalid enable/mode values and an enabled empty face window are refused; GET returns the last accepted request.
+- **T23 ISP-drawn OSD (issue 127):** the stored OSD pictures are now written into the MSCA at the frame-done interrupt, so `SetOsdRgnAttr`/`ShowOsdRgn` appear in the picture. Hidden pictures really go off (stock keeps their enable bit). Parameter `isp_osd` (default 1), counters `osd_commits`, `osd_busy_skips`.
+- **T23 AutoZoom:** `GetAutoZoom` is served (was -EINVAL); crop off now shows the whole sensor picture instead of its top-left corner.
+- **T20 manual integration time (issue 128):** `SetIntegrationTime(MANUAL)` and `SetExpr(MANUAL)` now take effect (the compact AE takes the table time while the manual flag is set and only allocates the gain). **T20 `GetGamma` (issue 121)** reports the linear gamma calibration table in use instead of 129 zeros.
+- **T31/T23 custom mode (issues 117, 122):** `SetISPCustomMode(DISABLE)` without a custom bin is a no-op returning 0 (ENABLE without a bank still fails); T23 `GetISPCustomMode` reports 0 instead of 0xffffffff.
+- **T31 WDR output mode getter (issue 118):** returns the default mode 0 on a linear sensor (stock only logs). **T31 sensor register access (issue 113):** `Get/SetSensorRegister` now reach the sensor (the chip id read 0x0404 instead of 0xcb3a before).
+- **T21 integration time and WaitFrame (issue 110):** `GetIntegrationTime` reports mode, current time and ceiling; `SetIntegrationTime(MANUAL/AUTO)` fix the exposure (works with the stock library as well); `WaitFrame` waits for the next frame and returns the 64-bit frame count (control 0x08000162).
+- **T41 (issues 114, 115, 116):** a fixed or user gamma curve now reaches the gamma LUT; `SetISPBypass` ioctl is served (value 0 is a no-op, bypass 1 before `AddSensor` returns 0 but does not change the picture yet: open gap); `SetDefaultBinPath` ioctl is served (the given file is loaded instead of `/etc/sensor/<sensor>-t41.bin`).
+- **T40 BCSH day/night host test** builds again against the C chain (issue 87).
+
+## 2026-10-26: T40 AE API and release-gate oopses, T41 ISP OSD, plain-C T40 chains, T32 (`next`, not released)
+
+- **T40 AE tuning API on the frame AE:** `GetAeStatistics` with the OEM arithmetic (256 bins, 5-bin histogram, 15x15 zones; before a single count), `AeTargetComp` with the OEM factor and enable semantics, `GetAeExprInfo` in the 220-byte layout (the old 232-byte reply overran the caller), `SetAeExprInfo` freeze/manual/minimum gain, `AeWeight`, HLC/BLC, `FaceAe`, `AeSpeed`, and antiflicker reaching the AE (integration time in whole half mains periods; `t40_ae_af_enable=0` switches it off). Diagnostic parameter `t40_ae_api` (read-only).
+- **T40 release-gate oopses fixed:** `Awb_Get/SetRgbCoefft`, `GetAfStatistics` and `GetAFMetricesInfo` (AF block and DMA ring now run, clean C in `tx_isp_t40_af.h`); `SetSensorFPS` with the current rate returns 0.
+- **T41 ISP-drawn OSD:** OSD attribute and block controls (0x080000a1/a2) in clean C; pinum checked, out-of-range pictures refused with -ERANGE, hidden pictures cleared; drawn into output 0 only (as the vendor).
+- **T40 plain C instead of the literal mips2c chains:** defog (three flaws of the OEM fixed behind the parameters `t40_defog_dn_cache_reset`, `t40_defog_trans_reset_all`, `t40_defog_motion_var`, default 1, 0 = OEM-exact), ADR (`adr_forced_blocked`, diagnostic), CDNS, BCSH; two lifted functions no longer write fixed `.bss` offsets (saturation stayed low for 20-60 s after a load). Verified bit-exact against the literal chains on the host (31 real plus random tuning bins), QEMU reload x5 and a T40 camera (picture equal).
+- **T40 unused lifted OEM AE removed** (it only ran with `t40_oem_ae=1` and oopsed): module 1375932 to 1312024 bytes; `t40_oem_ae` is gone. **T40 exit hardening:** `rmmod` stops the ISP statistics DMA before freeing its buffers (beyond the OEM).
+- **T40 defog better than the OEM:** caches follow day/night and strength, motion weighting from the real window variance.
+- **T32 (new driver, QEMU only, no camera):** skeleton, frame path, VIC and MIPI CSI values from the sensor attributes, sensor frame rate, frame channels 1 and 2, stream-on register list.
+
+## 2026-10-25: RC2 (`v2026.10.25-rc2`, open-tx-isp `e4c2b1da`) and post-RC2 changes
+
+- **RC2** (code `1bf4549d` plus documentation, 636 commits since RC1; fleet of 19 cameras, overnight T40/T41 soak clean). Changed defaults and known limitations: see [Home](Home) and the [OpenIMP wiki Release Scheme](https://github.com/Lu-Fi/openimp/wiki/Release-Scheme).
+- **T40 colour after night to day:** the sc830ai night bank bypasses AWB1; re-enabling it left the day picture nearly grey in about half of the switches. `t40_dn_keep_awb1` (default 1) keeps AWB1 at the day state.
+- **T40 DMSC:** `t40_dmsc_day_follow` defaults to 1 (the DMSC chain runs in day as on the vendor stack, edge energy +17 %); 8-bit table interpolation rounds like the OEM (all lifted callers were one step low); `SetISPRunningMode` returns 0 after a successful switch (a false "failed rc=1" was logged); AE/AWB keep running with a sub-stream-only consumer.
+- **T40 DPC, LCE, SDNS** in plain C (844137 register writes compared, 0 differences).
+- **T23/T31 unused ISP interrupt sources masked:** `t23_isr_enable` (default masks sources 12, 13, 16; 78 to 45 IRQ/s at 15 fps), `t31_isr_enable` (masks source 16; 105.6 to 90.6 IRQ/s at 30 fps). `0xffffffff` restores the stock value; writable at run time.
+- **T23 `mdns_ref_hold`** (0644, default 0): holds the 3D-denoise reference weights at maximum while a user of the reference plane draws into it (used by OpenIMP test pattern mode 5).
+- **T31 `isp_memopt` defaults to 1** (smaller ISP memory layout, fits `rmem=22M`); `isp_memopt=0` loads the larger OEM layout.
+- **T21 IRQ quiesce also parks the VIC** (reload after streaming no longer livelocks; QEMU-tested, not yet on a camera).
+- **T30 in QEMU:** six oops/lockup fixes (`isp-m0` proc read, sensor module export, calibration control, sensor `rmmod`, first reload, unknown-sensor release); no T30 camera, so QEMU-tested only.
+- **Linux 7.x:** T31 builds again (`cpu_has_mxu_v2` fallback), proc re-publish warning fixed (device-tested on T31), unpaired `s_stream` tracking for kernels >= 5.0 (untested on 7.2).
 
 ## 2026-10-24 evening: T40 reload, picture and tuning controls; T31 front crop; QEMU findings (`next` e5030fd4)
 
