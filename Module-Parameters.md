@@ -23,6 +23,7 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 |---|---|---|---|
 | `fcrop_upscale_pct` | T23, T31 | 100 (T31) | Clamped to 100 (2.0x): 150 % hard-hung a T31. Default 100 since 2026-10-24 so the front crop enlarges up to 2.0x like the vendor. |
 | `t40_dmsc_follow` | T40 | 1 | Demosaic block follows the night bank and total gain. |
+| `bcsh_user_full` | T40 | 1 | CSC gamut 4 (user tables) and the BCSH user CCM copy the whole tables into both WDR halves (stock: only the first word of each). `0` = stock behaviour. Host-tested, not yet run on a camera. |
 | `t40_ev_follow` | T40 | 1 | AE exposure value fanned out to defog/ADR/CCM/BCSH; 0 = frozen (A/B). |
 | `t40_c2_flip` | T40 | 0 | Sensor flip via the register profile; off like the vendor. |
 | `t40_csc_unsafe` | T40 | 0 | Re-enables the lifted 92-byte CSC path (do not use). |
