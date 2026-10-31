@@ -2,6 +2,15 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-10-31, late evening: T40 CPU vendor-like, lost-argument sites done (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, image agg60: apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr`; the call counters of the former lost-argument sites stay 0; raw ioctl probe ok.
+
+- **Lost arguments (issue 140):** all batches are in, including 19 sensor/WDR ioctl sites and 2 AE sites; clean on the camera.
+- **CPU (issues 133, 149):** the ISP is vendor-like on the T40 (busy 1.6 % against 1.4 %); `t40_dqbuf_wait_ms` stays at its default 0.
+- **T31X (issues 92, 93):** `isp_memopt=1` (the driver default) ran 5 days plus a 10 min check without errors; the AE-zone stack fix has its long-term evidence.
+- **Resets (issues 94, 108, open):** the last panic record is kept in the RTC scratch register, which survives a reset (proven on the T31L and the T31X); the T23 has no store that survives a reset; DRAM pstore does not work; the kernel symbol table must match the module ABI. SD-card autoupdate recovery of a boot-looping camera is proven. Issue 88 (not reproducible) and issue 96 (full tmpfs of a test tool) are closed.
+
 ## 2026-10-31, evening: T40 bundle verified on the camera (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, module 176f0f5b, apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr` (previous image: 268 / 2).
