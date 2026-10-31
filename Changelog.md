@@ -2,6 +2,19 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-10-31: T40 bundle (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, test module swapped in at run time, apitest all areas plus 28 cases PASS 262 / FAIL 8, 0 oopses, real sensor frames. Items marked QEMU were not run on a camera.
+
+- **Core in slot 0:** the channel slot loops treat slot 0 as the core (the oops at AddSensor/MDNS of the previous bundle is gone); frame-channel mapping from `slot+112` instead of the OEM pipeline word.
+- **Ioctl dispatch (issue 145):** scaled request constants, link setup, tuning ioctl and the frame-channel QUERYBUF/QBUF/SET_BANKS handlers re-translated from the OEM. **GetSensorAttr (issue 147):** fps and size from the core copy of the sensor video block (3840x2160, fps 20).
+- **SDNS/DPC refresh and `SetModule_Ratio(sinter)` (issue 154), `SetAwbAttr` (issue 156):** OEM offsets; the kernel hang is fixed.
+- **`/dev/tisp` (issues 155, 157, QEMU):** one parameter block per open file, ioctls serialised, format strings with their arguments; only the reviewed setters (BLC, GIB) write parameters (issue 139, not behaviour-checked on a camera).
+- **Anchor sweep (issue 140):** DMSC/MDNS/YDNS/YSP/SDNS, LCE/WDR/ADR/AF, BCSH/CCM refresh and the VIC snapshot buffer use the OEM objects instead of `&sclk_name` offsets (device run clean, effects not measured separately).
+- **Parameter `t40_dqbuf_wait_ms` (issue 149 part 2):** optional blocking frame-channel DQBUF, default 0 (off); not measured on a camera.
+- **T41 (issue 134, QEMU):** sensor register access from user space under the quiesce mutex.
+- **Open on the T40:** `SetGammaAttr` without picture effect (issue 167, fix on a branch, QEMU only), stale frame after a pause in the full test run (issue 168), `SetScalerLv` channel 1 without effect (issue 169).
+
 ## 2026-10-27: RC3 issue fixes (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Each fix was run in QEMU of its SoC and on a camera of that SoC with the test module swapped in at run time (stock module restored).

@@ -28,6 +28,7 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 | `t40_c2_flip` | T40 | 0 | Sensor flip via the register profile; off like the vendor. |
 | `t40_csc_unsafe` | T40 | 0 | Re-enables the lifted 92-byte CSC path (do not use). |
 | `t40_adr_ev_shift` | T40 | 0 | EV scale fed to the ADR chain (diagnosis). |
+| `t40_dqbuf_wait_ms` | T40 | 0 | Blocking wait (ms) of the frame-channel DQBUF; 0 = poll like before (off). |
 
 | `msca_flip_state` | T23, T31 (0444) | - | Read-only bit mask of who flips each axis (1 sensor_h, 2 sensor_v, 4 isp_h, 8 isp_v). |
 | `t23_runtime_trace`, `t40_runtime_trace`, `t41_runtime_trace` | T23, T40, T41 | 0 | 1 logs the bring-up and progress notes that are silent by default (non-zero `ret=`/`fail=` notes are always logged). The T40 one is writable at run time. |
