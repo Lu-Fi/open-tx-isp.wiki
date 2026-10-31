@@ -2,6 +2,14 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-01: state of `next` (not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **Closed with camera proof:** driver hardening (issues 158, 160, 161, 164, 165, 166); the `/dev/tisp` parameter node exists only with `TX_ISP_T40_TISP_PAR=y`. T40 image agg63: apitest all areas PASS 279, 6 of 6 reload cycles of our module clean, dark IR scene stable. T23 PASS 68, T41 PASS 44 / FAIL 0 (17 N/A), T10/T20/T21 127/0, 127/0, 133/0. Issue 104: the T31L boots Linux 7.2.11 with the IRQ balance fix. Issue 2 (AE limit cycle) closed.
+- **Open:** issue 171 (T41 module routes for ISP controls, branch not merged); issue 173 (T40 AWB algorithm close indexes the wrong array: the custom AE/AWB algorithm callbacks stay off by default, issue 65); issues 84, 94, 108 (RC3 blockers: light box, unexplained resets). A fleet image needs the next modules (T23 ISP OSD pictures).
+- **Reset diagnostics:** summary on the OpenIMP wiki page [Reset Diagnostics](https://github.com/Lu-Fi/openimp/wiki/Reset-Diagnostics) (RTC record on the T31, reset-PC sled on the T23, SD ring log).
+
 ## 2026-10-31, late evening: T40 CPU vendor-like, lost-argument sites done (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, image agg60: apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr`; the call counters of the former lost-argument sites stay 0; raw ioctl probe ok.
