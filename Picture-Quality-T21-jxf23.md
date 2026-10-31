@@ -3,8 +3,8 @@
 ## Setup
 - SoC T21N, sensor SOI JX-F23, kernel 3.10.14, uClibc. Two identical cameras side by side, mounts differ slightly
   (field of view not identical), captured at the same second.
-- **Open:** open-tx-isp 56229bf4 + OpenIMP 26dbdebe, timps (OpenIMP flavour).
-- **Vendor:** flashed vendor build: Ingenic `tx-isp-t21.ko isp_clk=100000000` + libimp 1.0.33, timps `USE_OPENIMP=0`.
+- **Open:** open-tx-isp 56229bf4 + OpenIMP 26dbdebe, a streamer (OpenIMP flavour).
+- **Vendor:** flashed vendor build: Ingenic `tx-isp-t21.ko isp_clk=100000000` + libimp 1.0.33, the streamer built with `USE_OPENIMP=0`.
 - Indoor, dark, IR, both in night mode. Sensor test pattern: not found (no register in the SDK driver, no datasheet locally).
 
 ## Results (scene, numbers only; different framing, so only indicative)

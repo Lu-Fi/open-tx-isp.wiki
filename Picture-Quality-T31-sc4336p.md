@@ -2,9 +2,9 @@
 
 ## Setup
 - SoC T31X, sensor SmartSens SC4336P (2560x1440), kernel 3.10.14, uClibc.
-- **Open:** open-tx-isp 56229bf4 (`tx-isp-t31.ko isp_clk=200000000`) + OpenIMP 26dbdebe, streamer timps (OpenIMP flavour).
+- **Open:** open-tx-isp 56229bf4 (`tx-isp-t31.ko isp_clk=200000000`) + OpenIMP 26dbdebe, a streamer (OpenIMP flavour).
 - **Vendor:** Ingenic `tx-isp-t31.ko` (version H20221206a, same module parameters) + sensor module built from the same SDK source without the
-  open-stack registry hook + Ingenic libimp 1.1.6 (uclibc), timps built with `USE_OPENIMP=0` from the same source.
+  open-stack registry hook + Ingenic libimp 1.1.6 (uclibc), the streamer built with `USE_OPENIMP=0` from the same source.
   Loaded at runtime after a reboot without the open modules; nothing flashed.
 - Same camera, same position, same light (indoor, dark, IR illumination; both stacks in night mode). Captures 20 min apart (different boots).
 - Captures: JPEG snapshot of channel 0 (1920x1080) and frame 60 of the RTSP H.264 main stream. Sensor test pattern: register 0x4501 bit 3.
@@ -47,7 +47,7 @@ Format markers (identical for both stacks):
 ## Open points
 - Daylight colour comparison (red/green, saturation, NR) still to do: the scene was dark during this run. An external user reports
   "red too weak, NR too strong" on T31 in daylight.
-- After a reboot the open stack's timps chose day mode at an exposure value where the vendor build chose night mode (dark picture).
+- After a reboot the open stack's streamer chose day mode at an exposure value where the vendor build chose night mode (dark picture).
 
 ## Encoder test pattern (open stack, synthetic source)
 

@@ -2,9 +2,9 @@
 
 ## Setup
 - SoC T23N, sensor SmartSens SC2336P (1920x1080), kernel 3.10.14, uClibc, PTZ camera.
-- **Open:** open-tx-isp a6157440 (`direct_mode=0 isp_memopt=1`) + OpenIMP 45314f31, timps (OpenIMP flavour).
+- **Open:** open-tx-isp a6157440 (`direct_mode=0 isp_memopt=1`) + OpenIMP 45314f31, a streamer (OpenIMP flavour).
 - **Vendor:** Ingenic `tx-isp-t23.ko` (H20241028a, same parameters) + sensor module from the same SDK source without the open-stack
-  registry hook (`data_interface=1 shvflip=1`) + Ingenic libimp 1.3.0 (uclibc), timps `USE_OPENIMP=0`. Runtime load after a reboot, nothing flashed.
+  registry hook (`data_interface=1 shvflip=1`) + Ingenic libimp 1.3.0 (uclibc), the streamer built with `USE_OPENIMP=0`. Runtime load after a reboot, nothing flashed.
 - Same camera, same PTZ home position, same light (indoor, dark, IR, night mode), captures 2 minutes apart.
 
 ## Results

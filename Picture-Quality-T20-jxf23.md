@@ -2,8 +2,8 @@
 
 ## Setup
 - SoC T20X, sensor SOI JX-F23 (1920x1080), kernel 3.10.14, uClibc.
-- **Open:** open-tx-isp 56229bf4 (`isp_clk=100000000`) + OpenIMP 26dbdebe, timps (OpenIMP flavour, current).
-- **Vendor:** Ingenic `tx-isp-t20.ko` + JX-F23 sensor module (vendor build) + Ingenic libimp 3.12.0 (uclibc), timps `USE_OPENIMP=0`
+- **Open:** open-tx-isp 56229bf4 (`isp_clk=100000000`) + OpenIMP 26dbdebe, a streamer (OpenIMP flavour, current).
+- **Vendor:** Ingenic `tx-isp-t20.ko` + JX-F23 sensor module (vendor build) + Ingenic libimp 3.12.0 (uclibc), the streamer built with `USE_OPENIMP=0`
   (older build, 2026-10-11). Runtime load after a reboot, nothing flashed.
 - Same camera and position, daylight, outdoor fog, day mode (colour). Captures 2 minutes apart (open before and after).
 - Sensor test pattern: no test-pattern register known for the JX-F23 (0x0C bit 0 has no effect) - no pattern comparison.
