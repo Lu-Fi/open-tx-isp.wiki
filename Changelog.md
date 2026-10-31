@@ -2,6 +2,16 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-10-31, evening: T40 bundle verified on the camera (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, module 176f0f5b, apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr` (previous image: 268 / 2).
+
+- **Stale frame after a pause (issue 168):** STREAMOFF now runs `__vb2_queue_cancel`, FREE_BUFFER and clears the MSCA FIFO. A/B with the old user-space library: previous bundle fails 6/6, this one passes 49/0.
+- **User gamma curve (issue 167):** camera-proven: the soft-writer set path changes the picture (luma 156 against 64 at 250 ms).
+- **Clean on the camera, effect not measured:** `/dev/tisp` parameter handlers (issue 139), anchor sweep and jalr batches 1 and 2 (issue 140: 7 class-A sites fixed, 58 left and classified), `t40_dqbuf_wait_ms` (issue 149, default 0), the CPU branch of issue 133 (merged, CPU effect not measured yet).
+- **rmmod (QEMU only, 10 of 10 reload cycles):** fix for two work items. Unloading only the stock module is dangerous; the open module reloads cleanly since 2026-10-24.
+- **Reboot diagnostics (issues 94, 108):** DRAM pstore proved useless on a T31L (the pattern is lost on reset); the diagnostic uses RTCSAR, which survives a reset (proven on the T31L); the second variant is pending on the T31L and a T23.
+
 ## 2026-10-31: T40 bundle (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, test module swapped in at run time, apitest all areas plus 28 cases PASS 262 / FAIL 8, 0 oopses, real sensor frames. Items marked QEMU were not run on a camera.
@@ -13,7 +23,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T4
 - **Anchor sweep (issue 140):** DMSC/MDNS/YDNS/YSP/SDNS, LCE/WDR/ADR/AF, BCSH/CCM refresh and the VIC snapshot buffer use the OEM objects instead of `&sclk_name` offsets (device run clean, effects not measured separately).
 - **Parameter `t40_dqbuf_wait_ms` (issue 149 part 2):** optional blocking frame-channel DQBUF, default 0 (off); not measured on a camera.
 - **T41 (issue 134, QEMU):** sensor register access from user space under the quiesce mutex.
-- **Open on the T40:** `SetGammaAttr` without picture effect (issue 167, fix on a branch, QEMU only), stale frame after a pause in the full test run (issue 168), `SetScalerLv` channel 1 without effect (issue 169).
+- **Open on the T40 at that point, closed in the evening bundle above:** `SetGammaAttr` without picture effect (issue 167), stale frame after a pause (issue 168), `SetScalerLv` channel 1 (issue 169, test fix).
 
 ## 2026-10-27: RC3 issue fixes (`next`, not released)
 
