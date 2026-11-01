@@ -11,6 +11,7 @@ The complete list per SoC, with types, permissions and defaults, is in the [Open
 | `source_ae_oem` | T23 (0444) | 1 | AE lifted from the OEM module. |
 | `isp_mmap_pool_kb` | T10, T20 (0444) | 0 | Optional V4L2-MMAP frame pool in KiB; OpenIMP uses USERPTR buffers from rmem and does not need it. |
 | `qbuf_guard` | T20, T21, T23, T31, T41 (0644) | 1 | Reject QBUF buffers outside the rmem window. |
+| `t41_af` | T41 (0444) | 0 | **Opt-in.** 1 turns the AF statistics block on (zone grid, AF interrupt, the two AF queries); 0 keeps it off and both queries answer EPERM. Counters `af_live`, `af_irqs`, `af_runs`, `af_bad_index`. Device-tested 2026-11-01 (30 min, 180/180 reads, 6 reload cycles, 0 oopses); default stays 0 until a longer soak. |
 | `t41_msca_cfg_update` | T41 (0644) | 0 | **Opt-in, experimental.** 0 never latches the MSCA output geometry (reset geometry); 2 latches with the output off (use with `t41_msca_stop_disable=1`), correct up to a channel 1 of 768x432; 1 latches after enable (the output-restart hang returns after a few cycles). |
 | `t41_msca_stop_disable` | T41 (0644) | 0 | **Opt-in, experimental.** 1 switches a stopped MSCA output off and waits for its frame (stock behaviour). |
 | `t41_msca_latch_timeout_ms` | T41 (0644) | 300 | Wait for the geometry latch; counters `msca_latch_timeouts` etc. are read-only. |
