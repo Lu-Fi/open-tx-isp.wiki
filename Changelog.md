@@ -2,6 +2,12 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-03: T41 custom AWB library (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T41 custom AWB library path (issue 195, closed, camera-tested):** ioctls 0xc0045423..26 on `/dev/tx-isp` (statistics of the native AWB, wake-up once per processed AWB frame, results as manual hardware gains 0x200..0x1800 with 1024 = 1.0, the application's white balance back at the close, a killed client and `DisableSensor`). The stock T41 module has no AWB library path. Locking as the T40 review fix: a get without a library answers EINVAL, the close wakes the waiters, the info block is freed once; the release of the registering file unregisters the library. Host test with 11 detected mutations, device client with close races and killed clients, 6 of 6 reload cycles, 0 oopses.
+
 ## 2026-11-02: custom AE/AWB library paths, T40 module diet, T23 pass 5 (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
