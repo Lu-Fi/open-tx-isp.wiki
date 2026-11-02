@@ -4,7 +4,7 @@ Open reimplementation of Ingenic's closed TX-ISP kernel driver (`tx-isp-<soc>.ko
 
 The documentation for the whole stack lives in the **[OpenIMP wiki](https://github.com/Lu-Fi/openimp/wiki)**; this wiki is the driver entry point.
 
-## Status: RC2 tagged, RC3 in progress (2026-11-01)
+## Status: RC2 tagged, RC3 in progress (2026-11-02)
 
 - **RC2 `v2026.10.25-rc2`** (open-tx-isp `e4c2b1da`, paired with the OpenIMP tag of the same name): T41 complete against the feature matrix, T40 usable end to end on the open driver (reload and restart without oops, picture against the vendor stack in A/B runs), T31 MXU2 AWB statistics and front crop up to 2.0x. Changed defaults and known limitations: [OpenIMP Release Scheme](https://github.com/Lu-Fi/openimp/wiki/Release-Scheme).
 - **RC3 (in progress, `next`, not released):** every vendor function an application calls must work on T10, T20, T21, T23, T31, T40 and T41; rules, counts and the Release 1 rule (RC3 published plus 14 days fleet soak) are on the OpenIMP wiki: [Release Gates](https://github.com/Lu-Fi/openimp/wiki/Release-Gates). Live matrix: https://lu-fi.github.io/openimp/feature-matrix.html.

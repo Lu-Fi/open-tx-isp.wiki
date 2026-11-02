@@ -2,6 +2,15 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-02: custom AE/AWB library paths, T40 module diet, T23 pass 5 (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T40 custom AE/AWB results (issue 65, closed, camera-tested):** the worker wake-ups, the AE open before the first stream, the close ioctls (freed the info block twice), the custom-AWB result (oops in `tisp_awb_set_frz`) and the AE result (went to stub sensor slots) are fixed; the exposure and white balance now follow the library (luma 88 to 36 for a short exposure, 133 with 4x gain, chroma follows red and blue gains), the normal controllers come back at the close. apitest all areas PASS 398 / FAIL 0, 6 of 6 reloads, 0 oopses.
+- **T41 custom AE library path (issue 76, closed, QEMU and camera-tested):** user-space AE library commands 0xc004541b..e on top of the translated `tisp_ae_algo_init/handle/deinit`; the stock T41 module has no AWB library path, so the AWB commands keep answering -ENOTTY (vendor-equal). apitest areas sys,fs,enc,osd,ivs,isp,su PASS 266 / FAIL 3 (known AF / LDC no-handler), 6 of 6 reloads, 0 oopses.
+- **T40 module size (issue 85, open):** opt-in colour chains and 49 bring-up parameters out of the default build (1,221,560 to 1,075,212 bytes stripped), then the AWB gain / threshold chain and statistics unpack as C (about -51 KB `.text`, host bit-exact over about 700,000 compared calls, camera apitest 398 / 0, 6 of 6 reloads).
+- **T23 pass 5 (issue 189, open):** lifted entries triaged against the vendor module (3 fixed, 19 dead); `ispcore_core_ops_ioctl` is a hand-written event walk. Camera: default image apitest 420 / 11 against 399 / 32 before, 6 of 6 reloads, 0 oopses; the bring-up parameter `source_core_start=0` resets the camera on this tree and on its parent alike (unexplained), so two fixes have no verified effect.
+
 ## 2026-11-01: state of `next` (not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
