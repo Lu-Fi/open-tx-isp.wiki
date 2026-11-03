@@ -63,4 +63,4 @@ Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/op
 | `t31_mxu2_cpm` | T31 | 0444 | Information only: CPM 0x10000034 read by the selftest (not an MXU2 gate). |
 | `fcrop_upscale_pct` | T23, T31 | T31 100, T23 0 (0644) | Front-crop upscale tolerance, clamped to 100 (2.0x per axis); larger windows are refused with `-EINVAL`. |
 
-`t40_oem_ae` was removed together with the unused lifted OEM AE. The T32 driver (QEMU-tested only, no camera) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`).
+`t40_oem_ae` was removed together with the unused lifted OEM AE. Since 2026-11-02 the T40 parameters `enable_clm`, `clm_*`, `isp_block_init_clm_ret`, `enable_oem_isr_lit`, `oem_isr_lit_cut`, `t40_vawb` and `t40_vendor_awb_process` are gone as well (their code paths are removed, issue 85); `t41_af` and `isp_bypass_graph` stay opt-in (default 0). The T32 driver (QEMU-tested only, no camera) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`).
