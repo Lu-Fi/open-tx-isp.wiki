@@ -27,6 +27,7 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 | `t40_dmsc_follow` | T40 | 1 | Demosaic block follows the night bank and total gain. |
 | `bcsh_user_full` | T40 | 1 | CSC gamut 4 (user tables) and the BCSH user CCM copy the whole tables into both WDR halves (stock: only the first word of each). `0` = stock behaviour. Host-tested, not yet run on a camera. |
 | `t40_ev_follow` | T40 | 1 | AE exposure value fanned out to defog/ADR/CCM/BCSH; 0 = frozen (A/B). |
+| `t40_clm` | T40 | 1 | CLM colour LUT (TOP bit 16) from the bank flag with the vendor colour-temperature follow-up; 0 = CLM bypassed. |
 | `t40_c2_flip` | T40 | 0 | Sensor flip via the register profile; off like the vendor. |
 | `t40_csc_unsafe` | T40 | 0 | Re-enables the lifted 92-byte CSC path (do not use). |
 | `t40_adr_ev_shift` | T40 | 0 | EV scale fed to the ADR chain (diagnosis). |
