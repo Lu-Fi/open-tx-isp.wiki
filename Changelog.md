@@ -2,6 +2,15 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged, RC3 is in progress. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-04: T40 CDNS day mode, T30 RawDRC / gamma / antifog / WB factors, T31 defog tables from the tuning bin (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T40 CDNS (chroma denoise) like the vendor (issue 203, closed, Eufy T40 camera):** `enable_cdns` follows the tuning bank flag (TOP bit 19) in day and night as the vendor module does; `t40_force_active` / `t40_force_bypass` bit 19 override. The day/night refresh reloads the section and repacks at the remembered gain. Day TOP word equals the vendor day value, 6 reload cycles without oops.
+- **T30 (T30X lab camera and QEMU):** RawDRC mode (0x8000168) and attribute (0x80000a0) reach the ISP; a calibration table SET re-applies it (gamma registers follow, steep/linear gamma read back the vendor values); antifog control 0x8000163 is served; the status argument of `apical_api_calibration` is restored at four call sites (it hung the camera in the gamma test); the calibrated AWB publishes its red/blue factors so `GetWB` no longer reports the 50/50 initial values. A host check fails when another call argument is dropped. Issue 202 stays open (AE/AWB algorithms still differ from the vendor).
+- **T31 defog tables from the active tuning bin (device-proven on the T31X light-box camera):** the 29 defog tables and, with `rgbra_list` 1, the weight LUTs come from the day/night bank like the vendor; the built-in values remain the fallback. Takes effect only with a firmware image built after the change; the fleet image flashed on 2026-11-04 still has the old tables.
+- **T40 subdev-op call sites (issue 199, closed):** 7 lifted call sites call the real op, 2 stay a no-op on purpose; issue 204 part 1 removed the lifted init/refresh twin source.
+
 ## 2026-11-03: T41 custom AE/AWB libraries, T30 format form, T32 stage S4, T40 module diet (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
