@@ -11,7 +11,9 @@ The documentation for the whole stack lives in the **[OpenIMP wiki](https://gith
 - **RC2 `v2026.10.25-rc2`** (previous): T41 complete against the feature matrix, T40 usable end to end on the open driver, T31 MXU2 AWB statistics.
 - Device status per SoC: [Per-SoC Status](https://github.com/Lu-Fi/openimp/wiki/Per-SoC-Status).
 
-## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
+## Status of RC1 (v2026.10.11-rc1, 2026-10-11; history)
+
+This section and the next three are the state at RC1 and are kept for history; RC2 and RC3 above supersede them (T30, T40 and T41 are gate SoCs of RC3).
 
 Release candidate 1: open-tx-isp `6e464ac7` (tag commit `191be6c5`, driver plus RC1 documentation), paired with OpenIMP agg-35 `687a68e4`. Release page: [v2026.10.11-rc1](https://github.com/Lu-Fi/open-tx-isp/releases/tag/v2026.10.11-rc1).
 
@@ -36,22 +38,24 @@ Soak evidence: the agg-35 pair ran on 10 cameras from 2026-10-10 18:04 to 2026-1
 - **T41 opt-ins (experimental):** `t41_msca_cfg_update=2` together with `t41_msca_stop_disable=1` latches the MSCA output geometry correctly for a channel 1 up to 768x432; larger sub-streams started mid-stream can hang the SoC, so they stay opt-in and off. See [Module Parameters](Module-Parameters).
 - **Robustness:** reload/stop cycles without an oops on all release SoCs, checked inputs, sensor module pinned while the ISP is open, QBUF buffers outside the rmem window rejected.
 
-## After RC1 (`next`, not released)
+## After RC1 (history; released in RC2)
 
-`next` has moved past RC1 (agg-36 to agg-38): AWB statistics with a freshness check (T23/T31/T41), T41 ISP tuning controls and reload fixes, a crop-upscale cap for T23/T31, smaller modules and quieter kernel logs. Build and host tests only, no soak yet; device results are marked in the [Changelog](Changelog). In progress and not in `next`: the open T40 driver on the T40XP/sc830ai board (real frames, not released).
+At that time `next` had moved past RC1 (agg-36 to agg-38): AWB statistics with a freshness check (T23/T31/T41), T41 ISP tuning controls and reload fixes, a crop-upscale cap for T23/T31, smaller modules and quieter kernel logs. Build and host tests only, no soak yet; device results are marked in the [Changelog](Changelog). Then still in progress and not in `next`: the open T40 driver on the T40XP/sc830ai board (released since RC2).
 
-## Known issues (RC1)
+## Known issues (RC1; history)
 
-- T41 channel 1 (sub-stream) colour at night differs from channel 0; T41 stays experimental.
+State at RC1. Since then T40 has H.265 and a working CBR, and T41 is a gate SoC (RC3); current limitations: [RC3 release note](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md).
+
+- T41 channel 1 (sub-stream) colour at night differed from channel 0; T41 was experimental then.
 - T31: one black picture of about 80 s seen once during a day/night probe; not understood yet.
 - T23: day/night flapping at dusk; the day/night decision is made by the application, the driver reports sensor values. The same holds for day/night in a poorly lit location.
-- T40: CBR delivers only about 20 % of the target rate and H.265 is not supported yet (OpenIMP side).
+- T40: CBR delivered only about 20 % of the target rate and H.265 was not supported yet (OpenIMP side; both fixed since RC2).
 
 ## Links
 
 - [OpenIMP wiki](https://github.com/Lu-Fi/openimp/wiki): [Home](https://github.com/Lu-Fi/openimp/wiki), [Per-SoC Status](https://github.com/Lu-Fi/openimp/wiki/Per-SoC-Status), [Feature Matrix](https://github.com/Lu-Fi/openimp/wiki/Feature-Matrix), [Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog), [Release Scheme](https://github.com/Lu-Fi/openimp/wiki/Release-Scheme)
 - Also: [Supported SoCs and sensors](https://github.com/Lu-Fi/openimp/wiki/Supported-SoCs-and-Sensors), [Architecture](https://github.com/Lu-Fi/openimp/wiki/Architecture), [Memory (rmem / ispmem)](https://github.com/Lu-Fi/openimp/wiki/Memory), [Troubleshooting](https://github.com/Lu-Fi/openimp/wiki/Troubleshooting)
-- Release notes of the driver: [CHANGELOG.md at the tag](https://github.com/Lu-Fi/open-tx-isp/blob/v2026.10.11-rc1/CHANGELOG.md); full feature matrix: [FEATURE_MATRIX.md at the tag](https://github.com/Lu-Fi/openimp/blob/v2026.10.11-rc1/docs/FEATURE_MATRIX.md)
+- Release notes of the driver: [CHANGELOG.md at the RC3 tag](https://github.com/Lu-Fi/open-tx-isp/blob/v2026.11.07-rc3/CHANGELOG.md), RC3 release note [docs/releases/RC3.md](https://github.com/Lu-Fi/openimp/blob/next/docs/releases/RC3.md); feature matrix: https://lu-fi.github.io/openimp/feature-matrix.html (source [FEATURE_MATRIX.md on next](https://github.com/Lu-Fi/openimp/blob/next/docs/FEATURE_MATRIX.md)); RC1 state: [CHANGELOG.md at the RC1 tag](https://github.com/Lu-Fi/open-tx-isp/blob/v2026.10.11-rc1/CHANGELOG.md)
 
 Report driver problems at https://github.com/Lu-Fi/open-tx-isp/issues (what to include: [Troubleshooting](https://github.com/Lu-Fi/openimp/wiki/Troubleshooting#reporting-a-problem)).
 

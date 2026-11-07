@@ -19,7 +19,7 @@ The complete list per SoC, with types, permissions and defaults, is in the [Open
 
 T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` ("MAX SENSOR analog gain") reports the value the AE really reaches.
 
-## Added after RC1 (`next`, not released)
+## Added after RC1 (released in RC2/RC3)
 
 | Parameter | SoC | Default | Meaning |
 |---|---|---|---|

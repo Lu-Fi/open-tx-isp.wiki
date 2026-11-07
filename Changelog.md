@@ -1,8 +1,8 @@
 # Changelog (driver)
 
-Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) is tagged; the RC3 gate is green since 2026-11-07, the RC3 tag is pending. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
+Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); sections of 2026-10-26 and later are in `next` and **not released**; build, module-build and host tests only, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
-## 2026-11-05 to 2026-11-07: T40 vendor-equal AE/AWB, T30 bypass graph and AE/Iridix fixes, T10/T20/T21/T23/T31 reviews, reset issues closed (`next`, not released)
+## 2026-11-05 to 2026-11-07: T40 vendor-equal AE/AWB, T30 bypass graph and AE/Iridix fixes, T10/T20/T21/T23/T31 reviews, reset issues closed (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 
@@ -11,7 +11,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 - **Reviews (#220-#223, #231):** T10/T20: IQ bin checked in a scratch buffer before it replaces the tables (extra), firmware semaphore re-initialised instead of freed, loader double close and short reads fixed, CSI clock/attr guards, IRQ enable/mask under the lock, large tables from vmalloc, bring-up trace parameters only with `TX_ISP_TRACE=y` (module about -20 KB); T21: high-order allocations gone, VIC error IRQ no longer writes the NULL page, netlink/deinit serialised, `warn_stack` (default off, extra); T23: no idle IRQ threads, dead ISR chain unlinked, AWB statistics only when used, AWB luminance threshold rewritten per AWB interrupt like stock (`source_awb_lum_th`); T31: module RAM -16 KB, no idle IRQ threads, "ch0 done" counted once, `isp-w00/w01/fs` show the VIC frame count, CSI shared-line handler acknowledges via its device. Device-proven by runtime module swap (and full OTA on T31). Open: the T23 AWB runs on every 4th AWB interrupt, stock on every one (#233).
 - **Resets:** #94 (T31L) and #108 (T23) closed after 3 h of stress with a debug kernel (stack-overflow and IRQ preempt/stack-end checks) and a day/night toggle every 10 s, no reset, no oops (user rule 2026-11-07; a recurrence re-opens them). #229 (T23 reset) came from a user-space MXU2 test on a T23N without MXU2, not a driver defect.
 
-## 2026-11-04: T40 CDNS day mode, T30 RawDRC / gamma / antifog / WB factors, T31 defog tables from the tuning bin (`next`, not released)
+## 2026-11-04: T40 CDNS day mode, T30 RawDRC / gamma / antifog / WB factors, T31 defog tables from the tuning bin (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 
@@ -20,7 +20,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 - **T31 defog tables from the active tuning bin (device-proven on the T31X light-box camera):** the 29 defog tables and, with `rgbra_list` 1, the weight LUTs come from the day/night bank like the vendor; the built-in values remain the fallback. Takes effect only with a firmware image built after the change; the fleet image flashed on 2026-11-04 still has the old tables.
 - **T40 subdev-op call sites (issue 199, closed):** 7 lifted call sites call the real op, 2 stay a no-op on purpose; issue 204 part 1 removed the lifted init/refresh twin source.
 
-## 2026-11-03: T41 custom AE/AWB libraries, T30 format form, T32 stage S4, T40 module diet (`next`, not released)
+## 2026-11-03: T41 custom AE/AWB libraries, T30 format form, T32 stage S4, T40 module diet (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 
@@ -35,7 +35,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 - **T23 pass 5 (issue 189):** `frame_chan_event` rewritten from the OEM body, `ispcore_core_ops_init` register locals retyped.
 - **T32 stage S4 (issue 97, host and QEMU, no camera):** the IQ section walk counts the look-up table payloads (sections 8 and up were at wrong offsets); front end (CSC, CSCCR, ISP top), DMSC, gamma, CDNS, YDNS, SDNS, YSP, CLM, MDNS, DPC, GIB, CCM and LCE are written at stream-on, each block identical write for write to the vendor flow in the local comparison (3298 of about 5555 core writes). Not built: tmo (vendor tables), defog, AF, RDNS, BCSH. QEMU: 5 load/run/unload cycles, no oopses; the model does not execute the pipeline, no picture claim.
 
-## 2026-11-02: custom AE/AWB library paths, T40 module diet, T23 pass 5 (`next`, not released)
+## 2026-11-02: custom AE/AWB library paths, T40 module diet, T23 pass 5 (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 
@@ -47,7 +47,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 - **T40 module size (issue 85, earlier steps):** opt-in colour chains and 49 bring-up parameters out of the default build (1,221,560 to 1,075,212 bytes stripped), then the AWB gain / threshold chain and statistics unpack as C (about -51 KB `.text`, host bit-exact over about 700,000 compared calls, camera apitest 398 / 0, 6 of 6 reloads).
 - **T23 pass 5 (issue 189, open):** lifted entries triaged against the vendor module (3 fixed, 19 dead); `ispcore_core_ops_ioctl` is a hand-written event walk. Camera: default image apitest 420 / 11 against 399 / 32 before, 6 of 6 reloads, 0 oopses; the bring-up parameter `source_core_start=0` resets the camera on this tree and on its parent alike (unexplained), so two fixes have no verified effect.
 
-## 2026-11-01: state of `next` (not released)
+## 2026-11-01: state of `next` (released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 
@@ -60,7 +60,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
 - **Open:** issue 189 (typed-pointer audit: the paths listed above not reached on a camera, untriaged T40/T41 classes); issue 181 is closed (`Get/SetInternalChnAttr` round trip on the T41 camera; types 3 to 5 stay refused because the open VIC path has no internal inputs, LDC has no OEM handler); issue 65 (T40 custom AE/AWB algorithm callbacks stay off by default until the test case runs on a camera); issues 84, 94, 108 (RC3 blockers: 84 waits for the light box, board status Waiting; 94 and 108 are unexplained resets under diagnostics, board status Monitoring); issue 82 (T40 AE/AWB from the hardware statistics: analysis done, waits for a light box A/B); issue 85 (T40 module size: stepwise plan, open `.text` 765,612 against 510,672 bytes). A fleet image needs the next modules (T23 ISP OSD pictures).
 - **Reset diagnostics:** summary on the OpenIMP wiki page [Reset Diagnostics](https://github.com/Lu-Fi/openimp/wiki/Reset-Diagnostics) (RTC record on the T31, reset-PC sled on the T23, SD ring log).
 
-## 2026-10-31, late evening: T40 CPU vendor-like, lost-argument sites done (`next`, not released)
+## 2026-10-31, late evening: T40 CPU vendor-like, lost-argument sites done (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, image agg60: apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr`; the call counters of the former lost-argument sites stay 0; raw ioctl probe ok.
 
@@ -69,7 +69,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T4
 - **T31X (issues 92, 93):** `isp_memopt=1` (the driver default) ran 5 days plus a 10 min check without errors; the AE-zone stack fix has its long-term evidence.
 - **Resets (issues 94, 108, open):** the last panic record is kept in the RTC scratch register, which survives a reset (proven on the T31L and the T31X); the T23 has no store that survives a reset; DRAM pstore does not work; the kernel symbol table must match the module ABI. SD-card autoupdate recovery of a boot-looping camera is proven. Issue 88 (not reproducible) and issue 96 (full tmpfs of a test tool) are closed.
 
-## 2026-10-31, evening: T40 bundle verified on the camera (`next`, not released)
+## 2026-10-31, evening: T40 bundle verified on the camera (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, module 176f0f5b, apitest all areas plus 28 cases PASS 270 / FAIL 0, 0 oopses, 0 `unresolved jalr` (previous image: 268 / 2).
 
@@ -79,7 +79,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T4
 - **rmmod (QEMU only, 10 of 10 reload cycles):** fix for two work items. Unloading only the stock module is dangerous; the open module reloads cleanly since 2026-10-24.
 - **Reboot diagnostics (issues 94, 108):** DRAM pstore proved useless on a T31L (the pattern is lost on reset); the diagnostic uses RTCSAR, which survives a reset (proven on the T31L); the second variant is pending on the T31L and a T23.
 
-## 2026-10-31: T40 bundle (`next`, not released)
+## 2026-10-31: T40 bundle (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T40XP test camera, test module swapped in at run time, apitest all areas plus 28 cases PASS 262 / FAIL 8, 0 oopses, real sensor frames. Items marked QEMU were not run on a camera.
 
@@ -92,7 +92,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Device proof: T4
 - **T41 (issue 134, QEMU):** sensor register access from user space under the quiesce mutex.
 - **Open on the T40 at that point, closed in the evening bundle above:** `SetGammaAttr` without picture effect (issue 167), stale frame after a pause (issue 168), `SetScalerLv` channel 1 (issue 169, test fix).
 
-## 2026-10-27: RC3 issue fixes (`next`, not released)
+## 2026-10-27: RC3 issue fixes (`next`, released in RC3)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Each fix was run in QEMU of its SoC and on a camera of that SoC with the test module swapped in at run time (stock module restored).
 
@@ -109,7 +109,7 @@ Issue numbers refer to https://github.com/Lu-Fi/openimp/issues. Each fix was run
 - **T41 (issues 114, 115, 116):** a fixed or user gamma curve now reaches the gamma LUT; `SetISPBypass` ioctl is served (value 0 is a no-op, bypass 1 before `AddSensor` returns 0 but does not change the picture yet: open gap); `SetDefaultBinPath` ioctl is served (the given file is loaded instead of `/etc/sensor/<sensor>-t41.bin`).
 - **T40 BCSH day/night host test** builds again against the C chain (issue 87).
 
-## 2026-10-26: T40 AE API and release-gate oopses, T41 ISP OSD, plain-C T40 chains, T32 (`next`, not released)
+## 2026-10-26: T40 AE API and release-gate oopses, T41 ISP OSD, plain-C T40 chains, T32 (`next`, released in RC3)
 
 - **T40 AE tuning API on the frame AE:** `GetAeStatistics` with the OEM arithmetic (256 bins, 5-bin histogram, 15x15 zones; before a single count), `AeTargetComp` with the OEM factor and enable semantics, `GetAeExprInfo` in the 220-byte layout (the old 232-byte reply overran the caller), `SetAeExprInfo` freeze/manual/minimum gain, `AeWeight`, HLC/BLC, `FaceAe`, `AeSpeed`, and antiflicker reaching the AE (integration time in whole half mains periods; `t40_ae_af_enable=0` switches it off). Diagnostic parameter `t40_ae_api` (read-only).
 - **T40 release-gate oopses fixed:** `Awb_Get/SetRgbCoefft`, `GetAfStatistics` and `GetAFMetricesInfo` (AF block and DMA ring now run, clean C in `tx_isp_t40_af.h`); `SetSensorFPS` with the current rate returns 0.
@@ -184,7 +184,9 @@ The repository `CHANGELOG.md` is the complete list including the 2026-10-18 T40 
 
 - T41 `SwitchBin`, `AutoZoom`, mask block and scaler level controls (host tests and module build only). T41 `SwitchBin` swaps in a fully validated bin without tearing and no longer holds the tuning mutex while waiting for the ISP thread.
 
-## In progress, not in `next`
+## History: work in progress on branches in October 2026 (merged since; released in RC2/RC3)
+
+The branches named in this section were merged into `next` and deleted; the open T40 driver is released since RC2.
 
 **2026-10-17, branches `claude/t41-boot-oops`, `claude/t41-ae-perframe`, `fable/t40-3a-perframe` (device-tested, no soak):**
 
@@ -195,5 +197,5 @@ The repository `CHANGELOG.md` is the complete list including the 2026-10-18 T40 
 
 In progress on the branch (default off, `t40_module_ctx_inits` bitmask): the lifted module inits for gamma, LSC, CCM, BCSH, CLM. Gamma and LSC are clean, CCM is clean without its refresh, the BCSH/CCM refresh loops still hang (same defect class as the AE lift: zero-base pointers, wrong loop starts). `t40_ev_updates` stays 0.
 
-- The open T40 kernel driver on the T40XP board with the sc830ai sensor delivers real frames. It is not released and not part of any aggregate.
+- The open T40 kernel driver on the T40XP board with the sc830ai sensor delivered real frames; at that time it was not released and not part of any aggregate (released since RC2).
 - **T40 integration branch `claude/t40-integration-1015` (2026-10-15, device-tested on the T40XP/sc830ai board):** further lift defect classes fixed (OEM stack frames, relocations, pointer-typed declarations, ISR loop stride); test application 24/0 and 10 minutes of streaming without an oops. Colour cast solved with `t40_gates_oem_offset=1 t40_gates_day_blc=1` (bin bypass flags read at the OEM offset, BLC kept active in day mode because GIB removes the black level behind the white-balance gains): colour-saturation index about 8 instead of 20. CDNS (`enable_cdns`), YSP (`t40_ysp_on`, with an init guard that removes the old YSP panic) and ADR (`t40_adr_on`) run as opt-in translations of the vendor code. Not in `next`, not released.
