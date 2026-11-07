@@ -46,6 +46,7 @@ T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` 
 Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/openimp/wiki/Module-Parameters).
 
 | Parameter | SoC | Default / perm | Meaning |
+|---|---|---|---|
 | `isp_memopt` | T31 | **1** since 2026-10-25 (0444) | Smaller ISP memory layout (MDNS allocation 0x2f8740, fits `rmem=22M`); `0` loads the larger OEM layout. The common table above still lists the other SoCs (T41 1, T23 and T40 0; permission 0, not in sysfs). T32: MDNS memory ratio in 1/1000. |
 | `t23_isr_enable` | T23 | masks sources 12, 13, 16 (0644) | ISP core interrupt enable word (core register 0xb0). Default drops three sources that raised an interrupt of their own once per frame and were only acknowledged (78 to 45 IRQ/s at 15 fps). `0xffffffff` = stock; takes effect at once while streaming. |
 | `t31_isr_enable` | T31 | masks source 16 (0644) | Same for T31 (105.6 to 90.6 IRQ/s at 30 fps); `0xffffffff` = stock. |
@@ -64,5 +65,16 @@ Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/op
 | `t31_awb_impl` | T31 | 2 | AWB colour-temperature detection: 0 reference C, 1 fast C, 2 MXU2 (after a load-time selftest, fast C otherwise); all bit-exact. |
 | `t31_mxu2_cpm` | T31 | 0444 | Information only: CPM 0x10000034 read by the selftest (not an MXU2 gate). |
 | `fcrop_upscale_pct` | T23, T31 | T31 100, T23 0 (0644) | Front-crop upscale tolerance, clamped to 100 (2.0x per axis); larger windows are refused with `-EINVAL`. |
+| `t40_ae_target_oem` | T40 | 1 (0644) | AE target over the bank EV nodes and the OEM zone / band / highlight metering, also the AeTargetComp scaling of the fallback path (#84, #232); `0` = the old fixed output-Y target 122. |
+| `t40_ae_stats_src` | T40 | 0 (0644) | AE statistics source: 0 = the hardware AE zone statistics and RAW histogram while their interrupts run, else the sampled frame; 1 hardware; 2 frame grid. The frame AE meters the hardware statistics like the OEM since 2026-11-07 (#232); `t40_ae_api` line `oem` shows `hw=1`. |
+| `t40_ae_hi_thr` | T40 | 0 (0644) | Bright band threshold of the OEM metering; 0 = the bank value (230 on the T40 bins). |
+| `t40_ae_af_night_bin` | T40 | 1 (0644) | At night the frame AE uses the night bank's antiflicker words (sc830ai: off) unless `SetAntiFlickerAttr` came in night mode; `0` = the day setting at night. |
+| `t40_ae_split_legacy` | T40 | 0 (0644) | `1` = the pre-#84 exposure split (IT cap on the rung below max_it, no re-split); 0 = the OEM split (IT on the highest rung, analog gain before ISP dgain, #225). Counter `t40_ae_split_moves` (0444). |
+| `t40_ae_trade_sensor_gain` | T40 | 1 (0644) | The antiflicker rung trade models the gain the sensor applies (cached `alloc_again` table); `0` = the GC4653 ladder (#219 C1). |
+| `t40_gamma_ev` | T40 | 1 (0644) | OEM gamma EV follow-up from the bin strength nodes (#204); `0` = fixed bin curve. Read-only `t40_gamma_ev_str`, `t40_gamma_ev_writes`. A no-op on sc830ai; on 7 of 37 shipped T40 bins it changes the picture with the exposure (vendor behaviour). |
+| `cdns_thresh` | T40 | **256** (was 65536; bring-up builds only, 0644) | Chroma NR repack threshold, now the OEM `gain_thres` (#213). |
+| `source_awb_lum_th` | T23 | 1 (0644) | Rewrite the AWB luminance threshold (0xb038) from the AE mean on every AWB interrupt like stock (#231 L3); `0` = the fixed start value. Counters `awb_lum_th_runs`, `awb_lum_th_last` (0444). |
+| `warn_stack` | T21 | 0 (0644) | `1` restores the vendor `dump_stack()` after every level >= 2 ISP message (extra: off by default). |
+| `t20_trace`, `t10_runtime_trace` / `t20_runtime_trace`, `t20_trace_events` | T10, T20 | not built (since 2026-11-06) | Bring-up traces, only with `TX_ISP_TRACE=y`; the 3.10 kernel refuses an unknown parameter, so remove them from load scripts. |
 
 `t40_oem_ae` was removed together with the unused lifted OEM AE. Since 2026-11-02 the T40 parameters `enable_clm`, `clm_*`, `isp_block_init_clm_ret`, `enable_oem_isr_lit`, `oem_isr_lit_cut`, `t40_vawb` and `t40_vendor_awb_process` are gone as well (their code paths are removed, issue 85); `t41_af` and `isp_bypass_graph` stay opt-in (default 0). The T32 driver (QEMU-tested only, no camera) has its own small set (`isp_irq`, `vic_irq`, `listen_timeout_ms`, `t32_trace`).
