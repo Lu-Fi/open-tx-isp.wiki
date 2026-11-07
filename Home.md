@@ -4,12 +4,11 @@ Open reimplementation of Ingenic's closed TX-ISP kernel driver (`tx-isp-<soc>.ko
 
 The documentation for the whole stack lives in the **[OpenIMP wiki](https://github.com/Lu-Fi/openimp/wiki)**; this wiki is the driver entry point.
 
-## Status: RC2 tagged, RC3 in progress (2026-11-02)
+## Status: RC3 released (2026-11-07)
 
-- **RC2 `v2026.10.25-rc2`** (open-tx-isp `e4c2b1da`, paired with the OpenIMP tag of the same name): T41 complete against the feature matrix, T40 usable end to end on the open driver (reload and restart without oops, picture against the vendor stack in A/B runs), T31 MXU2 AWB statistics and front crop up to 2.0x. Changed defaults and known limitations: [OpenIMP Release Scheme](https://github.com/Lu-Fi/openimp/wiki/Release-Scheme).
-- **RC3 (in progress, `next`, not released):** every vendor function an application calls must work on T10, T20, T21, T23, T31, T40 and T41; rules, counts and the Release 1 rule (RC3 published plus 14 days fleet soak) are on the OpenIMP wiki: [Release Gates](https://github.com/Lu-Fi/openimp/wiki/Release-Gates). Live matrix: https://lu-fi.github.io/openimp/feature-matrix.html.
-- **Driver changes since RC2** are listed in the [Changelog](Changelog): T21/T20/T23/T31/T41 tuning-call fixes (integration time, WaitFrame, GetGamma, custom mode, WDR output mode, sensor register access, AutoZoom, gamma curve, default bin path, AE statistics, face AE), ISP-drawn OSD on T23 and T41, T40 AE tuning API and release-gate oops fixes, plain-C T40 chains, new parameters; T40 state 2026-10-31: device run PASS 262 / FAIL 8, 0 oops, open: gamma curve (#167), stale frame after a pause (#168), scaler level (#169) ([Module Parameters](Module-Parameters)).
-- **Newest device evidence (2026-11-01):** T40 on the Eufy test camera, apitest all areas PASS 398 / FAIL 0 with 6 reload cycles per image (top-block init and clock teardown like the vendor; ISP privacy mask on channel 1 and ISP draw window fixed and camera-proven); T41 AF statistics only with `t41_af=1` (default off); T30 fixes proven in QEMU only; the delay-slot and typed-pointer fixes of the lifted T40/T41 code ran on both cameras (apitest PASS 398 / 0 on T40, PASS 266 with the AF/LDC "no handler" answers on T41, reload cycles clean, 0 oopses).
+- **RC3 `v2026.11.07-rc3`** (paired with the OpenIMP tag of the same name): RC3 gate green on T10, T20, T21, T23, T30, T31, T40, T41 (T32/T33 planned). Release note: [GitHub release](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3); driver changes in the [Changelog](Changelog).
+- Driver highlights since RC2: T30 on the lab camera (bypass graph RAW writer, tuning fixes); T40 AE target/metering from the hardware statistics, night antiflicker per bank, AWB bank refresh on day/night, sensor-gain trade; T23 per-interrupt AWB luminance threshold; T10/T20/T21/T31 reviews (smaller modules, no idle IRQ threads, safer bin reload).
+- **RC2 `v2026.10.25-rc2`** (previous): T41 complete against the feature matrix, T40 usable end to end on the open driver, T31 MXU2 AWB statistics.
 - Device status per SoC: [Per-SoC Status](https://github.com/Lu-Fi/openimp/wiki/Per-SoC-Status).
 
 ## Status of RC1 (v2026.10.11-rc1, 2026-10-11)
