@@ -5,3 +5,4 @@
 * [Module Parameters](Module-Parameters)
 * [Picture quality](Picture-Quality)
 * [OpenIMP wiki](https://github.com/Lu-Fi/openimp/wiki)
+* [Website: status and light-box protocols](https://lu-fi.github.io/openimp/)

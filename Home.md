@@ -4,6 +4,8 @@ Open reimplementation of Ingenic's closed TX-ISP kernel driver (`tx-isp-<soc>.ko
 
 The documentation for the whole stack lives in the **[OpenIMP wiki](https://github.com/Lu-Fi/openimp/wiki)**; this wiki is the driver entry point.
 
+**Website: https://lu-fi.github.io/openimp/**: status per SoC, the feature matrix, and the light-box protocols (open stack vs vendor stack per camera, with the trend over time).
+
 ## Status: RC3 released (2026-11-07)
 
 - **RC3 `v2026.11.07-rc3`** (paired with the OpenIMP tag of the same name): RC3 gate green on T10, T20, T21, T23, T30, T31, T40, T41 (T32/T33 planned). Release note: [GitHub release](https://github.com/Lu-Fi/openimp/releases/tag/v2026.11.07-rc3); driver changes in the [Changelog](Changelog).
