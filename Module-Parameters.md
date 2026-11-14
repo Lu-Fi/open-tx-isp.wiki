@@ -1,6 +1,6 @@
 # Module parameters (RC1 highlights)
 
-The complete list per SoC, with types, permissions and defaults, is in the [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/openimp/wiki/Module-Parameters). This page keeps the parameters that matter for RC1. Parameters are set on the module load line (thingino: `/etc/modules.d/*`) or, where the permission is `0644`, at run time under `/sys/module/<module>/parameters/` (module directory `tx_isp_<soc>`). Do not change bring-up and debug parameters in production.
+The complete list per SoC, with types, permissions and defaults, is in the [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/openimp/wiki/Module-Parameters) and, generated from the sources, in [Module Parameters: complete list](https://github.com/Lu-Fi/openimp/wiki/Module-Parameters-All). Defaults on this page were checked by script against `next` on 2026-11-14. This page keeps the parameters that matter for RC1. Parameters are set on the module load line (thingino: `/etc/modules.d/*`) or, where the permission is `0644`, at run time under `/sys/module/<module>/parameters/` (module directory `tx_isp_<soc>`). Do not change bring-up and debug parameters in production.
 
 | Parameter | SoC | Default | Meaning |
 |---|---|---|---|
@@ -13,8 +13,9 @@ The complete list per SoC, with types, permissions and defaults, is in the [Open
 | `isp_mmap_pool_kb` | T10, T20 (0444) | 0 | Optional V4L2-MMAP frame pool in KiB; OpenIMP uses USERPTR buffers from rmem and does not need it. |
 | `qbuf_guard` | T20, T21, T23, T31, T41 (0644) | 1 | Reject QBUF buffers outside the rmem window. |
 | `t41_af` | T41 (0444) | 0 | **Opt-in.** 1 turns the AF statistics block on (zone grid, AF interrupt, the two AF queries); 0 keeps it off and both queries answer EPERM. Counters `af_live`, `af_irqs`, `af_runs`, `af_bad_index`. Device-tested 2026-11-01 (30 min, 180/180 reads, 6 reload cycles, 0 oopses); default stays 0 until a longer soak. |
-| `t41_msca_cfg_update` | T41 (0644) | 0 | **Opt-in, experimental.** 0 never latches the MSCA output geometry (reset geometry); 2 latches with the output off (use with `t41_msca_stop_disable=1`), correct up to a channel 1 of 768x432; 1 latches after enable (the output-restart hang returns after a few cycles). |
-| `t41_msca_stop_disable` | T41 (0644) | 0 | **Opt-in, experimental.** 1 switches a stopped MSCA output off and waits for its frame (stock behaviour). |
+| `t41_msca_cfg_update` | T41 (0644) | **2** since 2026-10-13 | 2 (default) latches the MSCA output geometry with the output off (pairs with `t41_msca_stop_disable=1`), correct pictures, channel 1 up to 1920x1080 (the `SET_FMT` gate `t41_msca_ch1_max_w/h`); 1 latches after enable (the output-restart hang returns after a few cycles); 0 never latches (reset geometry, the earlier behaviour). |
+| `t41_msca_stop_disable` | T41 (0644) | **1** since 2026-10-13 | 1 switches a stopped MSCA output off and waits for its frame (stock behaviour); 0 hangs within a few restart cycles once the geometry latches. |
+| `t41_msca_ch1_max_w`, `t41_msca_ch1_max_h`, `t41_msca_live_max_w`, `t41_msca_live_max_h` | T41 (0644) | 1920, 1080 | Largest channel 1 size `SET_FMT` accepts (0 = no limit) and the largest output that AutoZoom / mask / scaler level reprogram while streaming. |
 | `t41_msca_latch_timeout_ms` | T41 (0644) | 300 | Wait for the geometry latch; counters `msca_latch_timeouts` etc. are read-only. |
 
 T10/T20: there is no parameter for the `isp-m0` gain cap; `/proc/jz/isp/isp-m0` ("MAX SENSOR analog gain") reports the value the AE really reaches.
