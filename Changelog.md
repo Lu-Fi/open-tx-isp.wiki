@@ -2,6 +2,13 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-17: after RC3 (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T10 / T20 exposure runs the vendor AE graph by default (#609, #657; `next` `5fa382aef`):** `t20_simple_ae` defaults to 0 (load-time parameter): AE statistics event -> `ae_calculate_exposure` -> exposure event -> CMOS allocators -> sensor writes at frame start, as the vendor firmware; the firmware thread never parks. `t20_simple_ae=1` at module load restores the compact histogram AE. The compact AWB stays on (`t20_simple_awb=1`): it starts without the compact-AE gate (#609 part 2) and updates the colour matrix from the AWB interrupt only while the firmware thread is parked, otherwise the vendor colour-matrix FSM is the only writer (#657, found by a harness that counts colour-matrix writes by context: 399 / 735 / 978 interrupt-context writes on the old code, 0 now). T10 light box 3000 K and 5000 K 2026-11-17: 37 pass / 0 fail each, host gates 623 / 0, vdiff 0 / 0 / 0; T20 build and host tests only. The full vendor AWB as default needs its own light-box run (#665).
+- **T33 (in development; T33L module on the bench):** first device API test of the library against the module with the installed `tx_isp_t33` (`next` `f96210bc`): PASS 476 / FAIL 11, 0 oops; 10 of 10 planned reload cycles (sensor module and ISP module unloaded and loaded with the streamer stopped first) without oops. Driver-side findings: #673 (the gamma curve written back after a user curve does not restore the picture), #672 (`GetAEFlickerFlag` answers longer than the T33 2.0.2.1 struct), #675 (snapshot 14 s after a reload black); the image has no audio driver (#674).
+
 ## 2026-11-16: after RC3 (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.

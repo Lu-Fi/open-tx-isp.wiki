@@ -10,6 +10,7 @@ The complete list per SoC, with types, permissions and defaults, is in the [Open
 | `msca_keep_enabled`, `chan_stop_keep_input`, `msca_restart_skip`, `msca_session_release`, `msca_flip_skip_noop`, `chan_stop_drain`, `qbuf_cache_inv` | T23 | 2, 1, 1, 1, 1, 21, 1 | Stock-like stop/start behaviour of the MSCA and frame channels (the set that ran overnight with many application restarts). |
 | `source_af` | T23 (0444) | 1 | AF statistics chain as in the stock module; 0 = off. No measurable CPU or interrupt cost. |
 | `source_ae_oem` | T23 (0444) | 1 | AE lifted from the OEM module. |
+| `t20_simple_ae` | T10, T20 (0444, load-time) | **0** since 2026-11-17 (1 before) | 0 runs the recovered vendor AE graph (the firmware thread never parks); 1 = bounded histogram AE (compact AE). `t20_simple_awb` (default 1) stays the compact AWB. |
 | `isp_mmap_pool_kb` | T10, T20 (0444) | 0 | Optional V4L2-MMAP frame pool in KiB; OpenIMP uses USERPTR buffers from rmem and does not need it. |
 | `qbuf_guard` | T20, T21, T23, T31, T41 (0644) | 1 | Reject QBUF buffers outside the rmem window. |
 | `t41_af` | T41 (0444) | 0 | **Opt-in.** 1 turns the AF statistics block on (zone grid, AF interrupt, the two AF queries); 0 keeps it off and both queries answer EPERM. Counters `af_live`, `af_irqs`, `af_runs`, `af_bad_index`. Device-tested 2026-11-01 (30 min, 180/180 reads, 6 reload cycles, 0 oopses); default stays 0 until a longer soak. |
