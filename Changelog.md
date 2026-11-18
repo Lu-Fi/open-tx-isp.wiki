@@ -2,6 +2,14 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-18: after RC3 (`next`, not released)
+
+Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
+
+- **T33 sensor mirror / flip applied (#669; `next` `7c5a54588`):** control 0x73 queued the sensor flip but nothing applied it (and used the T32 core offsets). It now runs the vendor `tx_isp_core_shvflip` flow: VIC control 0x4444, sensor flip ioctl, VIC frame-start countdown, 0x4440 back. Binary oracle block `hvflip` (2000 cases equal, 8 mutations caught); T33L module: mirrored 8 of 8 within 1-2 s, 0 oops; T32 module bit-identical.
+- **T33 IVDC direct mode and ISP OSD (#680; `next` `52ad22893`):** top 0x100 follows the vendor `tisp_top_init` rule for the direct-mode byte and channel 0 uses the vendor stride, so both MSCA channels start on the vendor list path and an ISP OSD region no longer stops channel 1 (binary oracle i9D / mscacur; QEMU extra flow 0/5 -> 5/5; T33L module 5/5 in buffered and direct mode, region visible in buffered mode).
+- **T33 IQ-bin memory (#684, #690; `next` `137b76539`):** the IQ bin is kept in a vmalloc copy and every MEMORY_MALLOC buffer is freed at the last close as the vendor; no order-6 block is lost per streamer start any more (T33L: 30 of 30 restarts and 3 module reloads, free memory flat; installed ko ran into ENOMEM after about 12 restarts).
+
 ## 2026-11-17: after RC3 (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
