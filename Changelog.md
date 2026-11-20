@@ -2,6 +2,11 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-20: after RC3 (`next`, not released)
+
+- **T30 core crop (openimp #695):** `image_resize_width/height` and `image_crop_xoffset` are stored at the vendor byte offsets, so the FR crop width / height / x offset reach the hardware; the stream-on top-control restore keeps the crop / scaler bypass bits of configured channels; new QEMU regression `tests/t30_qemu/fs_crop.c` with the four stock core crop parameters.
+- **vdiff (openimp #664):** the T10/T20 vdiff pairs the frame-end flip countdown with the vendor value (host).
+
 ## 2026-11-18: after RC3 (`next`, not released)
 
 Issue numbers refer to https://github.com/Lu-Fi/openimp/issues.
