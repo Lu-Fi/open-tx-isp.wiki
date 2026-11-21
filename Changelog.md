@@ -4,6 +4,23 @@ Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v202
 
 ## 2026-11-21: after RC3 (`next`, not released)
 
+- **T31 AE (openimp #748):**
+  - `ae0_weight_mean2` is vendor-equal. It uses 32-bit accumulators, which wrap in bright scenes like the vendor's, and the `AePweightCalculate` zone correction.
+  - New binary-oracle block `wmean2`: 2000 cases, 0 mismatches. `run.sh EXTRACT` now tests functions that live in a .c file.
+  - This is the suspected cause of the T31 day EV gap (#553); a day check is pending.
+- **T31 (openimp #733):** `ispcore_sync_sensor_attr` writes the derived line time back like the vendor.
+- **T33 (openimp #692, #536, #727, #725):**
+  - SET_TIZIANO_PAR runs the vendor VIC hold flow.
+  - CSCCR always writes the fixed `csccr_cp`.
+  - The LSC mesh follows sensor mirror / flip.
+  - SetSensorFPS runs `tisp_set_fps`.
+  - The bin-switch night list residuals (#507) are open.
+- **T32 (openimp #711, #716, #717, #721, #722, #724, #730, #534):**
+  - The sharpness, BCSH and fps setters and the tunctl glue are wired (no longer stubs).
+  - AutoZoom applies the MSCA crop, and the MSCA channel start uses the vendor `chx_cfg_load`.
+  - The LSC mesh follows mirror / flip, and SYNC_SENSOR_ATTR re-syncs the AE sensor block.
+  - The day/night bin switch while streaming has step 2a (MDNS refresh on the live context); the rest is open.
+
 - **T31 ADR (openimp #563):** `Tiziano_adr_fpga` has a binary-oracle block, and three deviations from the vendor are fixed: signed `>> 10` of the rounded products, no clamp in the per-block knee path, and signed `subsection_up` / `subsection_light`. Host oracle 0 mismatches; not device-tested.
 - **T31 fixed point (openimp #710):** `fix_point_mult2_32` / `mult3_32` / `div_32` and `tisp_math_exp2` are bit-exact to the vendor over the full input range (binary oracle). The shared helpers of the other SoCs are unchanged.
 - **T30 AWB (openimp #620):** with `simple_3a=0` the vendor AWB graph runs (`awb_read_statistics` + event 4). Host oracle + QEMU; the default `simple_3a=1` is unchanged.
