@@ -4,6 +4,11 @@ Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v202
 
 ## 2026-11-21: after RC3 (`next`, not released)
 
+- **AE back to auto on a fresh ISP start (openimp #749, beyond vendor):** T40 (`tisp_ae_main_init` and the open AE loop), T41 (`tisp_ae_init`) and T23 (the lifted AE resumed the manual words on a stream restart) clear the manual exposure state when the ISP starts again. T40 and T23 checked on the device (manual, restart, the exposure moves again, 0 oops); T41 build only. T31 already clears its AE controls at init; T20 already resets.
+- **T20 (openimp #744):** `GetExpr` and `SetExpr(UNIT_US)` use one integer line time; light box 5000 K: picture Y open = vendor at gain 1/2/4/8, sensor registers identical.
+- **T33 (openimp #589, #658, #659, #625):** `/proc/tisp` debug view like the vendor (levels 0-4); the isp-m0 node prints the vendor ISP INFO block; the MSCA channel path publishes the attribute block under a lock, gates stream-off and waits for a snapshot stop; `srbc_debug` adds CPM diagnostics around the ISP reset (cause of the missing SRBC stop ack is narrowed, #625 stays open).
+- **T32 / T33 LSC (openimp #728, beyond vendor):** mirror / flip follows the sensor orientation (only the change is exchanged; ring-format bins mirror the optical centre too).
+- **T32 / T33 IVDC (openimp #509):** the IVDC core init (soft reset + mode word) runs before the sensor stream-on, as the vendor does at AddSensor; before, the reset never completed on the T33L and `direct_mode=1` hung. Device: `direct_mode=1` streams 4/4 runs and 3/3 restarts, 1080p clean.
 - **T31 AE (openimp #748):**
   - `ae0_weight_mean2` is vendor-equal. It uses 32-bit accumulators, which wrap in bright scenes like the vendor's, and the `AePweightCalculate` zone correction.
   - New binary-oracle block `wmean2`: 2000 cases, 0 mismatches. `run.sh EXTRACT` now tests functions that live in a .c file.
