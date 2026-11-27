@@ -68,6 +68,10 @@ Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/op
 | `fcrop_upscale_pct` | T23, T31 | T31 100, T23 0 (0644) | Front-crop upscale tolerance, clamped to 100 (2.0x per axis); larger windows are refused with `-EINVAL`. |
 | `t40_ae_target_oem` | T40 | 1 (0644) | AE target over the bank EV nodes and the OEM zone / band / highlight metering, also the AeTargetComp scaling of the fallback path (#84, #232); `0` = the old fixed output-Y target 122. |
 | `t40_ae_stats_src` | T40 | 0 (0644) | AE statistics source: 0 = the hardware AE zone statistics and RAW histogram while their interrupts run, else the sampled frame; 1 hardware; 2 frame grid. The frame AE meters the hardware statistics like the OEM since 2026-11-07 (#232); `t40_ae_api` line `oem` shows `hw=1`. |
+| `t33_defog_pf` | T33 | 1 / 0644 | Per-frame defog like the vendor (irq 10 / event 3 / irq 47, #878); 0 = init-only path of before (device A/B). |
+| `chan_done_cnt` (array) | T23 | 0444 | Per-channel frame-done counters (read-only diagnostics). |
+| `ivdc_reinits`, `ivdc_fs_fixes`, `ivdc_bits_lost` | T23 | 0444 | IVDC direct-mode diagnostics: ring re-initialisations, frame-start guard fixes (#800), lost status bits. |
+| `ivdc_fifo_cnt` (array) | T23 | 0444 | IVDC FIFO / DDR overflow counters; the vendor counter set is also in `/proc/jz/isp/isp-ivdc` (#4). |
 | `t40_ae_hi_thr` | T40 | 0 (0644) | Bright band threshold of the OEM metering; 0 = the bank value (230 on the T40 bins). |
 | `t40_ae_af_night_bin` | T40 | 1 (0644) | At night the frame AE uses the night bank's antiflicker words (sc830ai: off) unless `SetAntiFlickerAttr` came in night mode; `0` = the day setting at night. |
 | `t40_ae_split_legacy` | T40 | 0 (0644) | `1` = the pre-#84 exposure split (IT cap on the rung below max_it, no re-split); 0 = the OEM split (IT on the highest rung, analog gain before ISP dgain, #225). Counter `t40_ae_split_moves` (0444). |
