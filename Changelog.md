@@ -2,6 +2,10 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-11-28: after RC3 (`next`, not released)
+
+- T33 MDNS NLM LUT words at stream-on like the vendor (openimp #971): the 15 words of port 0xd2fc (list 15) are decoded before the `trig(0, 15)` that the memory configuration ends with, as the vendor does (`tisp_ysp_init` -> `tisp_mdns_decode_reg_write`); all 0x0d* register-list writes of the day, night and day-to-night QEMU runs equal the vendor word for word.
+
 ## 2026-11-27: after RC3 (`next`, not released)
 
 Covers 2026-11-23 to 2026-11-27 (this page was last refreshed on 2026-11-22); issue numbers are Lu-Fi/openimp unless marked open-tx-isp. Full text in `CHANGELOG.md` of the repository.
