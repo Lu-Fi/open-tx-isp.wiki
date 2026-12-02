@@ -2,6 +2,18 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-02: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-02 (2026-11-29 to 2026-12-02).
+
+- T31: `ae_speed` defaults to 1 (T40-equal fall step set; light-box run: AE fall 1.04 s vs vendor 3.34 s, rise 5.31 s vs 6.84 s, 0 % overshoot; beyond the vendor, user OK); `ae_speed=2` no longer flashes white on the rise (#1104, #1126). T31 AWB frame tail (zone filter, history, gain ramp, skip) like the stock driver (#1125); tuning-maths oracle blocks, BCSH hue and MJPEG bytes vendor-equal (#533).
+- All SoCs: switchable faster AE fall `ae_speed` (default 0) on T21, T23, T40, T41 (#1104, beyond vendor).
+- T40: `/proc/jz/isp/isp-fs` shows the open frame ring (#1119, display only, beyond vendor); `isp-w00` / `isp-w01` write handlers (#1103); rmmod core slake path fixed and `t40_rmmod_skip_slake` now defaults to 0 = stock slake on unload (#1128); lift fixes for printf arguments, slake pulse, dual-MIPI channel and the VIN state for isp-w00 (#1116, #1121, #1122).
+- T23 / T21: `isp-w00` / `isp-w01` like the vendor (#1103), lifted `isp_printf` sites with the stock format and arguments (#1129), unresolved indirect calls and sensor ioctl path like the stock module (#1118, #1131).
+- T41: IVDC allocation fix (#1124), probe error prints with the stock arguments (#1129), WDR statistics unpack like the stock driver (#1130, #1132), night start via the day/night switcher (#1113).
+- T10 / T20: top ISR does not claim un-acked interrupts, line off while TOP_IRQ_ENABLE is 0 (#1123, QEMU only).
+- T33: online LDC LUT address also in +0x1c for the vendor libimp (#935, beyond vendor).
+
 ## 2026-11-28: after RC3 (`next`, not released)
 
 - T33 MDNS NLM LUT words at stream-on like the vendor (openimp #971): the 15 words of port 0xd2fc (list 15) are decoded before the `trig(0, 15)` that the memory configuration ends with, as the vendor does (`tisp_ysp_init` -> `tisp_mdns_decode_reg_write`); all 0x0d* register-list writes of the day, night and day-to-night QEMU runs equal the vendor word for word.
