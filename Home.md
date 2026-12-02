@@ -72,3 +72,5 @@ Report driver problems at https://github.com/Lu-Fi/open-tx-isp/issues (what to i
 ## Testing without a camera
 
 The `ingenic-txx` branch of [gtxaspec/qemu](https://github.com/gtxaspec/qemu) boots the camera images of T10 to T41 (`-M ingenic-<soc>`); modules load and reload, the streamer starts, the AVPU encoder runs on the host CPU. The ISP is a register-file model with synthetic frames, so it is a crash bench (oops, hang, reload), not a picture bench. It found the T40 `rmmod` oops, the T40 ISR slot-index crash and the pending-interrupt storm on reload. See `docs/QEMU_TESTING.md` in the repository.
+
+[OIMP Plus](OIMP-Plus) names the beyond-vendor 3A switches (`oimp_ae_plus`, `oimp_awb_plus`).
