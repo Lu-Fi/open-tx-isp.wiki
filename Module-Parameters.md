@@ -72,7 +72,7 @@ Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/op
 | `awb_sat_weight` | T31, T21, T23 (runtime, sysfs) | 0 | **oimp_awb_plus**: saturated zones weighed down, 1 = min/max, 2 = min/mean; 0 = vendor. |
 | `awb_hold_last` | T10, T20, T30 (runtime, sysfs) | 0 | **oimp_awb_plus**: hold the last good point when no zone has mesh weight; 0 = vendor calibrated fallback point. |
 | `t40_rmmod_skip_slake` | T40 | 0 (since 2026-12-02, #1128) | 0 = the stock slake runs on rmmod; 1 skips it (old behaviour). |
-| `t41_vendor_ae` | T41 | 1 (0444) | Run the translated vendor AE per frame; `0` = safe AE controller (then `GetAeStatistics` keeps the raw-histogram reply). |
+| `t41_vendor_ae` | T41 | 1 (0444) | Run the translated vendor AE per frame; `0` = safe AE controller (then `GetAeStatistics` keeps the raw-histogram reply). In a bring-up build (`TX_ISP_T41_BRINGUP_PARAMS=y`), `0` together with `t41_safe_ae_controller=0` used to select the lifted AE chain; that chain was removed as dead code (openimp #1114), so this pair now runs the translated vendor AE (load-time message, `t41_vendor_ae` reads 1). |
 | `t41_ae_roi_stats` | T41 | 1 (0644) | Copy the ROI-window AE statistics per frame; the face AE (`SetFaceAe`) meters them. `0` = the face AE has nothing to meter. |
 | `t41_proc_watch` | T41 | 1 (0444) | Report-only watcher for `/proc/jz/isp` entries. |
 | `t40_ae_af_enable` | T40 | 1 (0644) | Antiflicker (`SetAntiFlickerAttr`) reaches the frame AE: integration time in whole half mains periods. `0` = off. |
