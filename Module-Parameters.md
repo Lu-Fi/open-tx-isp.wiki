@@ -62,6 +62,9 @@ Full list per SoC: [OpenIMP wiki: Module Parameters](https://github.com/Lu-Fi/op
 | `ae_flicker_thr` / `ae_flicker_tol` / `ae_flicker_n` / `ae_flicker_hist` | T21, T23, T31 | 20 / 30 / 14 / 5 | **oimp_flicker_plus** detector tuning (T41 vendor values; n 1..15, hist 2..10). |
 | `antiflicker_auto_hold` | T21, T23, T31 | 1500 | **oimp_flicker_plus**: AE runs AUTO stays on the flicker grid after a detection. |
 | `ae_flicker_state` / `ae_flicker_figure` / `ae_flicker_raised` | T21, T23, T31 (read only) | - | **oimp_flicker_plus**: flag (1 = flicker), last detector figure, times the flag rose. |
+| `gamma_ev_knot` / `gamma_ev_str` | T21, T23, T31 (runtime, sysfs) | 50 .. 81940 / all 255 | **oimp_gamma_plus** (see [OIMP Plus](OIMP-Plus)): ten EV knots (integration lines x gain) and gamma strengths 0..255 (T41 vendor law, #1163); all 255 = vendor LUT. |
+| `gamma_ev_fixed` | T21, T23, T31 | 0 | **oimp_gamma_plus**: 1 = a user gamma curve stopped the EV law; write 0 to resume. |
+| `gamma_ev_strength` / `gamma_ev_now` / `gamma_ev_updates` | T21, T23, T31 (read only) | - | **oimp_gamma_plus**: strength in the registers, last EV, LUT rewrites. |
 | `awb_gw_fallback` | T31 (runtime, sysfs) | 0 | **oimp_awb_plus** (see [OIMP Plus](OIMP-Plus)): on a failed CT detection 1 = gray world, 2 = hold last, 3 = both; 0 = vendor static point (#1133, beyond vendor, merged 2026-12-03; T31 box results on [OIMP Plus](OIMP-Plus)). |
 | `awb_ev_blend` | T31, T21, T23 (runtime, sysfs) | 0 | **oimp_awb_plus**: CT tables / CT prior blended over the EV like the T23 vendor (T23: mesh blend only); 0 = vendor hard switch. |
 | `awb_sat_weight` | T31, T21, T23 (runtime, sysfs) | 0 | **oimp_awb_plus**: saturated zones weighed down, 1 = min/max, 2 = min/mean; 0 = vendor. |
