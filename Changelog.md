@@ -2,6 +2,16 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-04: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-04.
+
+- T23 kernel fast start (#1173, opt-in): module parameters `frame_path=1` (lifted vendor frame channel code) and `fast_start=1` (vendor Zeratul prime of frame channel 0 in a kernel thread right after the sensor module; a user open of `/dev/tx-isp` waits for the prime). Device (T23 test camera, runtime insmod): channel 0 primed 200-250 ms after load, first frame 330 ms, first application snapshot 459-470 ms vs 579-589 ms without. Bit-exact lifts of `zbuffer_user_mask` and `zeratul_ignore_first_time` against the vendor library. Default off. User page: [T23_FAST_START.md](https://github.com/Lu-Fi/open-tx-isp/blob/next/docs/T23_FAST_START.md).
+- T23 channel 1 maximum size 1920x1080 like the vendor core probe (#1174).
+- T41: manual exposure (`IMP_ISP_Tuning_SetAeExprInfo`) and AE compensation reach the vendor AE (#1177, #1176, #1172); `/proc/jz/sensor/sensor0` reports the loaded sensor (#1171); CCM and BCSH follow the AE EV (`t41_vae_colour_ev`, #1178); every `.data` / `.rodata` anchor access names the stock object (#1169).
+- T21: `/proc/jz/isp/isp-w00` sensor register read / write handler (#1103).
+- De-lift batches (#539): T23 142, T41 75, T40 53 functions readable, all bit-exact against the stock objects.
+
 ## 2026-12-02: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-02 (2026-11-29 to 2026-12-02).
