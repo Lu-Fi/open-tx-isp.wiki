@@ -2,6 +2,14 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-06: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-05 to 2026-12-06.
+
+- T31 / T21 tuning parameter id range checks are unsigned like the vendor module and return -1 for an invalid id (#1201, security: an id below the table base indexed the parameter tables with a negative offset from the netlink tuning path). A NULL buffer still returns -EINVAL, a guard the vendor does not have (see [Beyond the Vendor](Beyond-the-Vendor)).
+- T41 IVDC direct mode driver side (`direct_mode=1`) and T23 IVDC start behaviour with the matching OpenIMP changes (#1221, #1238, #1241).
+- Driver de-lift batches (#539): T23 15, T40 11, T41 19 more functions readable, all bit-exact.
+
 ## 2026-12-04: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-04.
