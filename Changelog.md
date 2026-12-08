@@ -6,6 +6,8 @@ Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v202
 
 Condensed from the repository CHANGELOG.md of 2026-12-07.
 
+- **T30 `csi_reset_us` module parameter (beyond vendor, opt-in, default = vendor, user-approved 2026-12-07):** the five 10 ms MIPI PHY / D-PHY / CSI2 reset waits of the T30 CSI init (vendor SDK `mdelay(10)` / `msleep(10)`) can be replaced by `usleep_range(csi_reset_us, +100)` for fast-boot cameras (`csi_reset_us=1000` saves about 45 ms); 0 = the vendor waits; the Sony settle wait is unchanged. Host build and tests only, no new device run for the port.
+- **T41 `awb_dim` (oimp_awb_plus, openimp #1271, beyond vendor, default 0):** at high sensor gain each AWB zone count is scaled by a brightness ramp so zones near the noise floor no longer steer the estimate; box-dump replay moves the 15 % dim-light estimate from 3376 K to 2736 K (reference 2776 K), 100 % light byte-identical. Stays off until the light box shows it better than off and the vendor.
 - Test only: the T41 #1167 anchor guard follows the de-lifted `tisp_bcsh_api_get_hue` (no driver change, no device run).
 
 ## 2026-12-06: after RC3 (`next`, not released)
