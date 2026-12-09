@@ -2,6 +2,21 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-09: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-09.
+
+- **T30 / T40 de-lift (openimp #1288, no behaviour change):** T30 23 forward-skip gotos and T40 612 forward-skip gotos (107 functions) and 134 backward-goto loops are now structured `if` / `do { } while`; object compare identical to the vendor modules (T30 841 SAME). Comment and signature cleanups in the T30 lifted file (264 lifter comments dropped, host guards kept green). Host guards only, no device run needed.
+
+## 2026-12-08: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-08.
+
+- **T41 `awb_dim` now defaults to 1 (openimp #1303, beyond vendor, user-approved):** light-box proof (sc5336, 3000 K, gate pass): grey dE00 at 15 % light 2.87 vs 6.17 with `awb_dim=0` and 6.39 on the vendor stack; AWB gain excursion over the dimming sweep 6.1 % vs vendor 19.1 %. `awb_dim=0` restores the vendor AWB input.
+- **T23 image controls vendor-equal (openimp #1294):** brightness / contrast / saturation / sharpness are accepted but not applied on YUYV sensors and BCSH hue >= 256 returns -1, as the vendor does; RAW sensors unchanged. Host-proven.
+- **T21 / T23 / T31 dead code removed (openimp #1293):** unreferenced static functions of the driver files dropped (T31: 61 functions, 1306 lines); no behaviour change.
+- **T30 `sharpening_update` readable (openimp #1288):** rewritten in named spelling, machine code identical (841 SAME).
+
 ## 2026-12-07: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-07.
