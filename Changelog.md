@@ -2,6 +2,13 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-10: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-10.
+
+- **De-lift batches (openimp #1288 / #539, no behaviour change):** T21 (named subdev / VIN / VIC / core / channel views, `T21_TP_*` tparams views, queue views, renamed arguments), T23 (packed tuning-block structs with offset asserts, forward-skip `goto` to `if` in 44 functions, conversion batches), T31 (`vic_framedone_irq_function`, defog/adr `push_event`, `s_ctrl` / `g_ctrl` early returns) and T41 (conversion batches) are rewritten as readable C; every commit is object-code identical to the previous build (check-soc all SAME) and the host tests stay green. No device run needed.
+- **T30 `csi_reset_us` module parameter (beyond vendor, default = vendor wait):** see 2026-12-07.
+
 ## 2026-12-09: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-09.
