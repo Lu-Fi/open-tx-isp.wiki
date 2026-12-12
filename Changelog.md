@@ -2,12 +2,54 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-12: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-12; headline per change (details and device numbers in the repository changelog).
+
+- anti-flicker set before the AE runs reaches it on T33 and T23 (openimp #1357)
+- T32 sensor fps word and anti-flicker like the vendor (openimp #1355)
+- T23 jz_isp_ccm rewritten from the vendor function (openimp #1294, lift fix)
+- t20_fw host build knows module_param_array_named (openimp #1291)
+- T32 stream stop no longer deadlocks between the AE event work and the per-frame blocks (openimp #1352, release gate)
+- T40 day/night bank switch refreshes the HLDC record like stock (openimp #1212)
+- T30 isp/i2c bus sample callbacks are real functions (openimp #1304, lift fix)
+- T32 isp-m0 prints the vendor ISP INFO block with the Ae / AWB / GIB items (openimp #1345, vendor-equal)
+- T30 lifted ispmem allocator copy removed (openimp #1289, lift fix, no runtime change)
+- T40 tisp_wdr_minFun / maxFun / absfun compute min / max / |a-b| (openimp #1302, lift fix)
+- T40 lifted tx_isp_unlocked_ioctl sensor-subdev loops skip -ENOIOCTLCMD like the vendor (openimp #1305, lift fix)
+- T23 lifted isp_info_show restores its 16 branch-likely arms (openimp #1298, lift fix)
+- T41 tisp_tmo_fpga entry no longer overruns its stack frame (openimp #1268, partial)
+- T41 tisp_tmo_fpga re-recovered: kernel selection + local TMO map like stock (openimp #1268, vendor-equal)
+
+## 2026-12-11: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-11; headline per change (details and device numbers in the repository changelog).
+
+- T32 OIMP Plus: awb_sat_weight 3 / 4 / 5, awb_sat_bin, awb_recover, AWB decision ring, ae_speed luma predictor (openimp #1341 #1348 #1350 #1351, beyond vendor, all default 0 = vendor)
+
 ## 2026-12-10: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-10.
 
 - **De-lift batches (openimp #1288 / #539, no behaviour change):** T21 (named subdev / VIN / VIC / core / channel views, `T21_TP_*` tparams views, queue views, renamed arguments), T23 (packed tuning-block structs with offset asserts, forward-skip `goto` to `if` in 44 functions, conversion batches), T31 (`vic_framedone_irq_function`, defog/adr `push_event`, `s_ctrl` / `g_ctrl` early returns) and T41 (conversion batches) are rewritten as readable C; every commit is object-code identical to the previous build (check-soc all SAME) and the host tests stay green. No device run needed.
 - **T30 `csi_reset_us` module parameter (beyond vendor, default = vendor wait):** see 2026-12-07.
+
+Further changes of 2026-12-10 (headline per change):
+
+- T32 AE frame as prompt as the vendor's hard-IRQ AE (openimp #1327, vendor-equal)
+- T32/T33 AWB colour temperature detection: candidate refinement in MXU2 like the vendor (openimp #1342, vendor-equal)
+- T32 / T33 oimp_awb_plus awb_sat_weight (openimp #1341, beyond vendor, default 0 = vendor)
+- T32 gc4653 port timing as the PRJ007 module vendor ko (openimp #1336, vendor-equal)
+- T32 BCSH / CLM colour space and the TMO EV update like the vendor (openimp #1331, #1332, #1321)
+- T32 per-frame ISP CPU like the vendor: cached AE/AWB statistics, LCE v4 groups in MXU2 (openimp #1322)
+- OIMP Plus `gamma_ev_*` on T10, T20, T30 (openimp #1337, beyond vendor, default = vendor LUT)
+- T32 / T33 oimp_ae_plus `ae_speed`, default 0 = vendor (openimp #1335, beyond vendor)
+- T32 AE: sensor exposure at the VIC frame start like the vendor (openimp #1327, vendor-equal)
+- T32 luma denoise (YDNS) follows the gain again (openimp #1321)
+- T32/T33 flip survives a streamer restart (openimp #1317)
+- T32 gc4653 analog gain ceiling 32x (openimp #1321)
+- T41 HV flip: LSC flip cache follows the stock tuning word +20 (openimp #1323, vendor-equal)
+- T41 IVDC follow-ups of the #1261/#1262 review (openimp #1318; R1 beyond vendor, user OK 2026-12-10)
 
 ## 2026-12-09: after RC3 (`next`, not released)
 
