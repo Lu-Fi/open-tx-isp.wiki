@@ -6,6 +6,7 @@ Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v202
 
 Condensed from the repository CHANGELOG.md of 2026-12-15; headline per change.
 
+- T32/T33 flicker plus: parameters and detector in an own unit (AE units change only at the hooks), `ACCESS_ONCE` because the 3.10 kernel has no `READ_ONCE`; no behaviour change (openimp #1341)
 - T10/T20: the day/night table switch no longer allocates with `GFP_KERNEL` while interrupts are off (sinter/temper ratio re-apply now `GFP_ATOMIC` there); source guard added, device proof owed (openimp #1449)
 
 ## 2026-12-14: after RC3 (`next`, not released)
