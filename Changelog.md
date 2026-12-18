@@ -2,6 +2,15 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-18: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-18; headline per change.
+
+- T33 stream-off stops the defog / LCE / AF works like the vendor deinit (openimp #1512); T32 / T33 MSCA address-FIFO drain in the hard interrupt is bounded (openimp #1513); `/dev/isp-m0` has the vendor tuning state (no second opener, closed core refuses tuning ioctls) and frame channel REQBUFS / release run under the channel lock (openimp #1514); review lows: DQBUF stamp inside the lock, device registration order, MEMORY_MALLOC order check, no T33 per-frame kick from the AE interrupt (openimp #1516)
+- T40 `private_schedule_hrtimeout` forwards its arguments and `isp_main_pre_frame_dequeue` uses the vendor ktime (openimp #1518); T23 `mbus_to_bayer_write` is the vendor switch instead of a broken jump-table lift (openimp #1519)
+- De-lift (openimp #539): T41 +30 functions readable and bit-exact (incl. the IVDC interrupt routine; three unreachable machine-lifted tails removed), T21 +6 hard functions readable, bit-exact against the vendor module
+- New beyond-vendor rows in [Beyond the vendor](Beyond-the-Vendor): ADR knot-0 clamp (T21 / T23, #1435), DQBUF -ERESTARTSYS on a pending signal (T23 #1485, reference code T32 / T33 #1490), skipped AWBG / DG list runs for unchanged values (T33 #1489), scaler level raises the list 23 dirty flag (T33 #1495), T41 AE deflicker / histogram bounds (#1502), `gpio_is_valid` before `private_gpio_free` (#1500)
+
 ## 2026-12-16: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-16; headline per change.
