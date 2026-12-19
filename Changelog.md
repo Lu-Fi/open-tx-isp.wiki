@@ -2,6 +2,14 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-19: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-19; headline per change.
+
+- T30 `s_ctrl` EXPR_ATTR (control 0x8000025) reads one 12-byte struct like the vendor instead of overwriting the kernel stack, flag and u16 line time like the vendor (openimp #1537); the unit != 1 rule stays beyond the vendor, see [Beyond the vendor](Beyond-the-Vendor); T30 HILIGHT_DEPRESS: wrong shadowed `s_ctrl` lift removed (openimp #1544); T20 / T10 `mem_write_u16` stores two bytes at odd addresses like the vendor (openimp #1536)
+- T40 WDR fusion (`Tiziano_wdr_fusion_fpga`), WDR sort and main frame step as readable C of the vendor function, oracle-proven (openimp #1550, #1542, #1551); no T40 board of ours runs sensor WDR, so this is code equality, not a device row
+- T41 vendor AE: divide by zero gives the XBurst2 `divu` result (openimp #1501); the T41 AE C oracle is green on next again and a stale base object is caught by a guard (openimp #1548)
+
 ## 2026-12-18: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-18; headline per change.
