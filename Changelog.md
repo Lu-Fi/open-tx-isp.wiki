@@ -2,6 +2,16 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-21: after RC3 (`next`, not released)
+
+Condensed from the repository CHANGELOG.md of 2026-12-20 and 2026-12-21; headline per change.
+
+- T40 AF statistics block set up from the tuning bank at init and on every day/night switch like stock (openimp #1212, vendor 1.3.1 readable C, knob `t40_af_hw`); `SetAfAttr` / `SetAfWeight` now reach the AF registers; a lifted AF context write past the object is fixed (device proof owed)
+- T40 BCSH re-init keeps the stream's EV / CT like the vendor (openimp #1462); GSM main histogram path back (#1565), `tisp_gsm_set_hist_bin` stays inside the table (#1590), VIC index calculation and device object layout like stock (#1605, #1535)
+- T10 and T20 build and run on Linux 7.x from the same sources (openimp #1616, #1597, #1599, #1602); T31 takes sensors from sensor-src without a V4L2 core and uses the vendor clock names (#1589, #1600); T30 module loads again (#1601); T41 V4L2 sensor bridge get/put under a lock (#1604)
+- T41 native AWB diag block is off by default like the vendor (openimp #1483); T23 `tisp_msca_para_calc` returns -1 for a NULL config (#1461, MSCA attribute guards are beyond vendor, documented)
+- De-lift: T41 last lifted HI/LO functions and dead-only helpers removed (openimp #539, #1407), T23 dead `tisp_core_switch_bin` removed (#1467); oracle and guard fixes (#1491, #1564, #1573, #1591); all bit-exact or host-tested
+
 ## 2026-12-19: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-19; headline per change.
