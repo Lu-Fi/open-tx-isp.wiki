@@ -2,6 +2,10 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-22: after RC3 (`next`, not released)
+
+- T33 `t3x_alias` name map regenerated: the TMO error-path and de-lift renamed functions and the Plus hook rows were missing, `t3x_alias_1453_check` is green again (host test only, no driver change).
+
 ## 2026-12-21: after RC3 (`next`, not released)
 
 Condensed from the repository CHANGELOG.md of 2026-12-20 and 2026-12-21; headline per change.
