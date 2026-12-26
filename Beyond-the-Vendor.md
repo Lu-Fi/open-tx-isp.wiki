@@ -103,6 +103,11 @@ Each item names the switch that restores the vendor behaviour where one exists.
 
 The opt-in T23 vendor frame path is the vendor code lifted bit-exact, with four deliberate differences on error paths (three approved by the user 2026-12-04): a queue request with a non-NV12 format releases the channel lock (vendor returns with it held); a failed probe of `framechan0` stops its unwind at record 0 (vendor counts down from index -1); the event record handed from the core interrupt is zero-initialised; the channel file ops carry a module owner, so an open channel pins the module. The success path is the vendor's. See [T23 fast start](https://github.com/Lu-Fi/open-tx-isp/blob/next/docs/T23_FAST_START.md).
 
+## Review follow-up 2026-12-25 (`next`)
+
+- The gain blocks take the first AE gain of every stream on T21 / T23 / T31 / T41 (openimp #1462; `tgain_keep=1` restores the vendor gates; device series owed).
+- T30 returns -1 for a DIS motion grid larger than its buffer (openimp #2226); T30 and T10 / T20 frame channel guards (#2227, #2230). Host-tested only.
+
 ## OIMP Plus
 
 Codename for the beyond-vendor 3A switches, see [OIMP Plus](OIMP-Plus): `oimp_ae_plus` = the AE speed switch, module parameter `ae_speed` (+ `ae_speed_dn/_dnk/_min/_boost/_hist` for set 3). Sets: 0 = vendor bin values, 1 = T40-equal fall step set, 2 = fast (T31: boost on the fall only, one run lowers the EV by at most half), 3 = custom. Default: **T31 = 1**, all other SoCs 0 (T21, T23, T40, T41 have it as an option; T10/T20/T30 excluded; T32/T33 not wired). T31 light-box run: AE fall after a brightness rise 1.04 s vs vendor 3.34 s, rise 5.31 s vs 6.84 s, 0 % overshoot (#1104, #1126, #1127). Back to the vendor values: `ae_speed=0` (runtime, sysfs). `oimp_awb_plus` = the AWB study switches (#1133): T31 `awb_gw_fallback` / `awb_ev_blend` / `awb_sat_weight`, T21 / T23 `awb_ev_blend` / `awb_sat_weight`, T10 / T20 / T30 `awb_hold_last`. **Merged into open-tx-isp `next` 2026-12-03, every switch default 0 = vendor AWB**; T31 light-box pass 2026-12-03: evb and the gw modes equal, sat1 worse on the dimming excursion (see [OIMP Plus](OIMP-Plus)).

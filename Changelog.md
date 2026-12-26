@@ -2,9 +2,18 @@
 
 Condensed driver-side changelog of `next` after RC1 (v2026.10.11-rc1); RC2 (v2026.10.25-rc2) and RC3 (v2026.11.07-rc3, 2026-11-07, RC3 gate green) are tagged and released; everything from 2026-10-25 to 2026-11-07 below is in RC3. The full stack log is on the [OpenIMP wiki Changelog](https://github.com/Lu-Fi/openimp/wiki/Changelog). Entries of 2026-10-24 and earlier are in the RC2 tag; the 2026-10-25 section starts with RC2 and lists what was merged around and after it (the RC2 release note says what the tag contains); the sections of 2026-11-10 and later are in `next` and **not released**; build, module-build and host tests, device tests where an entry says so, no soak yet. "Device-tested" means run on a camera on its topic branch.
 
+## 2026-12-26: after RC3 (`next`, not released)
+
+- T21: tests and dead-code removal of the sensor input collapse helper (openimp #539, #2250); no behaviour change. Readable-C status data refreshed.
+
 ## 2026-12-25: after RC3 (`next`, not released)
 
 - Tests only: the specgen mutator also mutates integer literals with `U` / `L` suffixes (openimp #1922); the 20 T32 / T33 glue model proofs are their own MODEL-PROVEN class in `tests/model_proof_allow.tsv`; the T32 oracle mutation lines follow the driver text and the T32 dequeue oracle checks the beyond-vendor signal return (openimp #1804, #1805). No driver change.
+
+- The gain blocks take the first AE gain of every stream on T21 / T23 / T31 / T41 (openimp #1462, beyond vendor; module parameter `tgain_keep=1` keeps the vendor gates; device series owed).
+- T30: DIS motion vector bound, frame channel owner word; T10 / T20 stream-on under `stop_lock` (openimp #2226 to #2231, not device-tested).
+- CSI activate / slake: T23 uses the stock device layout, T30 skips error clock arrays (openimp #2200, #2198, #2239, #2240); T30 ncu / ldc / mscaler hooks like stock (#2352).
+- T41 GSM histogram IRQ pushes event 16 like stock, WDR IRQ record 48 bytes (openimp #2193); T40 `tx_isp_vic_activate_subdev` returns -EINVAL for a NULL subdev (openimp #1850). Host proofs only.
 
 ## 2026-12-24: after RC3 (`next`, not released)
 
